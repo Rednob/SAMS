@@ -1,0 +1,630 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+
+Sold Tickets
+
+{% endblock %}
+
+
+
+
+
+{% block content %}
+
+
+
+<div class="container mt-4">
+
+
+
+
+
+<h1 class="text-success">
+
+🎟️ SAMS Ticket Management
+
+</h1>
+
+
+
+
+<h5>
+
+Welcome, {{ session["name"] }}
+
+</h5>
+
+
+
+
+
+<hr>
+
+
+
+
+
+
+
+<div class="card shadow">
+
+
+
+
+
+
+<div class="card-body">
+
+
+
+
+
+
+
+<div class="table-responsive">
+
+
+
+
+
+
+<table class="table table-bordered table-hover align-middle">
+
+
+
+
+
+<thead class="table-success">
+
+
+
+<tr>
+
+
+<th>
+Ticket No
+</th>
+
+
+<th>
+Customer
+</th>
+
+
+<th>
+Show
+</th>
+
+
+<th>
+Seat
+</th>
+
+
+<th>
+Type
+</th>
+
+
+<th>
+Price
+</th>
+
+
+<th>
+Status
+</th>
+
+
+<th>
+Refund
+</th>
+
+
+<th>
+Action
+</th>
+
+
+
+</tr>
+
+
+
+</thead>
+
+
+
+
+
+
+
+<tbody>
+
+
+
+
+
+
+{% for ticket in tickets %}
+
+
+
+
+
+
+<tr>
+
+
+
+
+
+
+<td>
+
+<strong>
+
+{{ ticket.ticket_number }}
+
+</strong>
+
+</td>
+
+
+
+
+
+
+
+<td>
+
+
+{{ ticket.customer_name }}
+
+<br>
+
+
+<small class="text-muted">
+
+{{ ticket.customer_email or "No email" }}
+
+</small>
+
+
+</td>
+
+
+
+
+
+
+
+
+
+<td>
+
+
+{{ ticket.show.show_name }}
+
+
+<br>
+
+
+<small>
+
+
+{{ ticket.show.show_date }}
+
+
+</small>
+
+
+</td>
+
+
+
+
+
+
+
+
+
+<td>
+
+
+{{ ticket.seat.seat_number }}
+
+
+</td>
+
+
+
+
+
+
+
+
+
+<td>
+
+
+
+{% if ticket.seat.seat_type == "Balcony" %}
+
+
+🏛 Balcony
+
+
+{% else %}
+
+
+💺 Ordinary
+
+
+{% endif %}
+
+
+
+
+</td>
+
+
+
+
+
+
+
+
+
+<td>
+
+
+KES {{ ticket.ticket_price }}
+
+
+</td>
+
+
+
+
+
+
+
+
+
+<td>
+
+
+
+{% if ticket.status == "Booked" %}
+
+
+
+<span class="badge bg-success">
+
+
+Booked
+
+
+</span>
+
+
+
+{% else %}
+
+
+
+<span class="badge bg-danger">
+
+
+Cancelled
+
+
+</span>
+
+
+
+<br>
+
+
+<small>
+
+
+{{ ticket.cancelled_date.strftime('%d %b %Y') if ticket.cancelled_date }}
+
+
+</small>
+
+
+
+{% endif %}
+
+
+
+</td>
+
+
+
+
+
+
+
+
+
+<td>
+
+
+
+
+{% if ticket.refund_amount %}
+
+
+
+<span class="text-danger fw-bold">
+
+
+KES {{ ticket.refund_amount }}
+
+
+</span>
+
+
+
+{% else %}
+
+
+
+KES 0
+
+
+
+{% endif %}
+
+
+
+</td>
+
+
+
+
+
+
+
+
+
+<td>
+
+
+
+
+
+
+
+<a href="/receipt/{{ ticket.id }}"
+
+
+class="btn btn-primary btn-sm mb-1">
+
+
+
+🖨 Print
+
+
+</a>
+
+
+
+
+
+
+
+
+{% if ticket.status == "Booked" %}
+
+
+
+
+
+<form method="POST"
+
+
+action="/cancel_ticket/{{ ticket.id }}"
+
+
+style="display:inline;"
+
+>
+
+
+<button
+
+type="submit"
+
+class="btn btn-danger btn-sm"
+
+
+onclick="return confirm('Cancel this ticket? Refund rules will apply.');"
+
+>
+
+
+❌ Cancel
+
+
+</button>
+
+
+
+</form>
+
+
+
+
+
+
+{% else %}
+
+
+
+<span class="badge bg-secondary">
+
+
+Completed
+
+
+</span>
+
+
+
+{% endif %}
+
+
+
+
+
+
+
+
+</td>
+
+
+
+
+
+
+
+</tr>
+
+
+
+
+
+
+
+
+
+{% else %}
+
+
+
+
+
+
+
+<tr>
+
+
+
+<td colspan="9" class="text-center">
+
+
+
+<h5 class="text-muted">
+
+
+No tickets sold yet
+
+
+</h5>
+
+
+
+</td>
+
+
+
+</tr>
+
+
+
+
+
+
+{% endfor %}
+
+
+
+
+
+
+
+
+</tbody>
+
+
+
+
+
+
+
+</table>
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<br>
+
+
+
+
+
+
+
+
+<a href="/salesperson"
+
+
+class="btn btn-secondary">
+
+
+⬅ Back To Dashboard
+
+
+</a>
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+{% endblock %}

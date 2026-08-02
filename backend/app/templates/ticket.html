@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}
+Confirm Ticket Booking
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+
+            <div class="card shadow-lg border-0">
+
+                <div class="card-header bg-success text-white text-center">
+                    <h2 class="mb-0">🎟️ Confirm Ticket Booking</h2>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <!-- SHOW DETAILS -->
+                    <h3 class="text-center text-success">
+                        🎭 {{ show.show_name }}
+                    </h3>
+
+                    <hr>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>📅 Date:</strong> {{ show.show_date }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>⏰ Time:</strong> {{ show.show_time.strftime('%I:%M %p') }}</p>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <!-- SEAT DETAILS -->
+                    <h4 class="text-success">💺 Seat Details</h4>
+
+                    <div class="alert alert-light border">
+                        <p><strong>Seat Number:</strong> {{ seat.seat_number }}</p>
+                        <p>
+                            <strong>Seat Category:</strong>
+                            {% if seat.seat_type == "Balcony" %}
+                                🏛 Balcony Seat
+                            {% else %}
+                                💺 Ordinary Seat
+                            {% endif %}
+                        </p>
+                        <p>
+                            <strong>Ticket Price:</strong>
+                            <span class="text-success fw-bold">
+                                KES 
+                                {% if seat.seat_type == "Balcony" %}
+                                    {{ show.balcony_price }}
+                                {% else %}
+                                    {{ show.ordinary_price }}
+                                {% endif %}
+                            </span>
+                        </p>
+                        <span class="badge bg-success">Available</span>
+                    </div>
+
+                    <hr>
+
+                    <!-- CUSTOMER FORM -->
+                    <h4 class="text-success">👤 Customer Information</h4>
+
+                    <form method="POST">
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Customer Name</label>
+                            <input type="text" class="form-control" name="customer_name"
+                                   placeholder="Enter customer's full name" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Customer Phone</label>
+                            <input type="tel" class="form-control" name="customer_phone"
+                                   placeholder="e.g. 07XX XXX XXX" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Customer Email</label>
+                            <input type="email" class="form-control" name="customer_email"
+                                   placeholder="example@email.com">
+                        </div>
+
+                        <div class="alert alert-warning">
+                            <strong>Notice:</strong>
+                            Tickets can only be cancelled according to the SAMS cancellation policy.
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100 btn-lg">
+                            🎫 Generate Ticket
+                        </button>
+
+                    </form>
+
+                    <br>
+
+                    <a href="/book/{{ show.id }}">
+                        <button class="btn btn-outline-secondary w-100">
+                            ⬅ Choose Another Seat
+                        </button>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block title %}
+Confirm Booking | SAMS
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- BREADCRUMB / BACK NAVIGATION -->
+    <div class="mb-4">
+        <a href="{{ url_for('main.select_seat', show_id=show.id) }}" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
+            ← Back to Seat Selection
+        </a>
+    </div>
+
+    <div class="row g-4">
+        <!-- MAIN FORM: CUSTOMER & PAYMENT DETAILS -->
+        <div class="col-lg-7">
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden mb-4">
+                <div class="card-header bg-success text-white py-3 px-4">
+                    <h4 class="mb-0 fw-bold">🎟️ Ticket Checkout</h4>
+                    <small class="text-white-50">Enter spectator details to issue ticket</small>
+                </div>
+                
+                <div class="card-body p-4">
+                    <form action="{{ url_for('main.process_booking') }}" method="POST" id="bookingForm">
+                        <!-- Hidden inputs to submit show & seat context -->
+                        <input type="hidden" name="show_id" value="{{ show.id }}">
+                        <input type="hidden" name="seat_id" value="{{ seat.id }}">
+
+                        <h5 class="fw-bold text-dark mb-3">👤 Spectator Information</h5>
+
+                        <div class="mb-3">
+                            <label for="spectator_name" class="form-label text-muted fw-semibold">Full Name</label>
+                            <input type="text" class="form-control form-control-lg border-2" id="spectator_name" name="spectator_name" placeholder="e.g. John Doe" required>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="spectator_email" class="form-label text-muted fw-semibold">Email Address</label>
+                                <input type="email" class="form-control border-2" id="spectator_email" name="spectator_email" placeholder="john@example.com" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="spectator_phone" class="form-label text-muted fw-semibold">Phone Number</label>
+                                <input type="tel" class="form-control border-2" id="spectator_phone" name="spectator_phone" placeholder="+254 700 000000" required>
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <h5 class="fw-bold text-dark mb-3">💳 Payment Information</h5>
+                        
+                        <div class="mb-3">
+                            <label for="payment_method" class="form-label text-muted fw-semibold">Payment Mode</label>
+                            <select class="form-select border-2" id="payment_method" name="payment_method" required>
+                                <option value="Cash" selected>Cash Payment</option>
+                                <option value="MPesa">M-Pesa / Mobile Money</option>
+                                <option value="Card">Credit / Debit Card</option>
+                            </select>
+                        </div>
+
+                        <!-- SALESPERSON AUDIT LOGGING NOTICE -->
+                        <div class="alert alert-light border border-success-subtle rounded-3 d-flex align-items-center mt-4">
+                            <div class="fs-4 me-3 text-success">🛡️</div>
+                            <div class="small text-muted">
+                                <strong>Sales Log:</strong> This transaction will be logged under your Salesperson Account ID (<strong>{{ current_user.username if current_user.username else 'Authorized Agent' }}</strong>) for commission tracking.
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-success btn-lg w-100 fw-bold shadow-sm rounded-3 mt-3 py-3">
+                            Confirm & Issue Ticket (Rs. {{ seat_price }})
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- SIDEBAR: SHOW & TICKET SUMMARY CARD -->
+        <div class="col-lg-5">
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden position-sticky" style="top: 2rem;">
+                <div class="card-header bg-dark text-white py-3 px-4 d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0 fw-bold">Booking Summary</h5>
+                    <span class="badge bg-success">Step 2 of 2</span>
+                </div>
+
+                <div class="card-body p-4">
+                    <!-- EVENT INFO -->
+                    <div class="d-flex align-items-start mb-4">
+                        <div class="badge-icon bg-success-subtle text-success me-3 rounded-3 p-3 fs-3">
+                            🎭
+                        </div>
+                        <div>
+                            <h4 class="fw-bold text-dark mb-1">{{ show.show_name }}</h4>
+                            <p class="text-muted mb-0">Auditorium Main Stage</p>
+                        </div>
+                    </div>
+
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item d-flex justify-content-between px-0 py-2">
+                            <span class="text-muted">📅 Date</span>
+                            <span class="fw-semibold">{{ show.show_date }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-0 py-2">
+                            <span class="text-muted">⏰ Time</span>
+                            <span class="fw-semibold">{{ show.show_time.strftime('%I:%M %p') }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-0 py-2">
+                            <span class="text-muted">💺 Selected Seat</span>
+                            <span class="badge bg-primary fs-6">{{ seat.seat_number }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-0 py-2">
+                            <span class="text-muted">🏛 Tier Category</span>
+                            <span class="fw-semibold {% if seat.seat_type == 'Balcony' %}text-warning{% else %}text-info{% endif %}">
+                                {{ seat.seat_type }} Class
+                            </span>
+                        </li>
+                    </ul>
+
+                    <!-- PRICING BREAKDOWN BOX -->
+                    <div class="p-3 bg-light rounded-3 mb-4">
+                        <div class="d-flex justify-content-between text-muted mb-2">
+                            <span>Base Ticket Price</span>
+                            <span>Rs. {{ seat_price }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between text-muted mb-2">
+                            <span>Booking Charge</span>
+                            <span class="text-success">INCLUDED</span>
+                        </div>
+                        <hr class="my-2">
+                        <div class="d-flex justify-content-between align-items-center fw-bold fs-5 text-dark">
+                            <span>Total Payable</span>
+                            <span class="text-success fs-4">Rs. {{ seat_price }}</span>
+                        </div>
+                    </div>
+
+                    <!-- CANCELLATION RULES CALLOUT -->
+                    <div class="border rounded-3 p-3 bg-body-tertiary">
+                        <h6 class="fw-bold text-dark mb-2">📌 Cancellation Rules</h6>
+                        <ul class="small text-muted ps-3 mb-0">
+                            <li>> 3 Days before show: <strong>Rs. 5</strong> charge.</li>
+                            <li>1–3 Days before show: <strong>Rs. 10</strong> (Ordinary) / <strong>Rs. 15</strong> (Balcony).</li>
+                            <li>Show Date: <strong>50% deduction</strong> applies.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.badge-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #198754;
+    box-shadow: 0 0 0 0.25rem rgba(25m 135, 84, 0.25);
+}
+
+.card {
+    transition: transform 0.2s ease-in-out;
+}
+</style>
+{% endblock %}

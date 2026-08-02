@@ -1,0 +1,770 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+
+Manager Dashboard | SAMS
+
+{% endblock %}
+
+
+
+
+{% block content %}
+
+
+
+<div class="container-fluid mt-4">
+
+
+
+
+
+<!-- HEADER -->
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+
+
+<div>
+
+<h1 class="fw-bold">
+
+🎭 SAMS Control Center
+
+</h1>
+
+
+<p class="text-muted">
+
+Welcome back, <strong>{{name}}</strong>. Manage your auditorium operations here.
+
+</p>
+
+
+</div>
+
+
+
+
+
+<div>
+
+
+<a href="/create_show" class="btn btn-warning me-2">
+
+
+➕ Create Show
+
+
+</a>
+
+
+
+
+<a href="/reports" class="btn btn-primary">
+
+
+📊 Reports
+
+
+</a>
+<a href="{{ url_for('main.sales_report') }}" class="btn btn-outline-primary">
+    📊 Salesperson Report
+</a>
+
+<a href="{{ url_for('main.balance_sheet', show_id=show.id) }}" class="btn btn-sm btn-outline-info">
+    📋 Balance Sheet
+</a>
+
+</div>
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- ================= KPI CARDS ================= -->
+
+
+
+<div class="row g-4">
+
+
+
+
+
+<div class="col-lg-3 col-md-6">
+
+
+<div class="card shadow-lg p-4 text-center">
+
+
+
+<h6>
+
+🎭 Total Shows
+
+</h6>
+
+
+
+<h1 class="text-warning fw-bold">
+
+{{total_shows}}
+
+</h1>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="col-lg-3 col-md-6">
+
+
+<div class="card shadow-lg p-4 text-center">
+
+
+
+<h6>
+
+🎟 Tickets Sold
+
+</h6>
+
+
+
+<h1 class="text-success fw-bold">
+
+{{total_tickets}}
+
+</h1>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="col-lg-3 col-md-6">
+
+
+<div class="card shadow-lg p-4 text-center">
+
+
+
+<h6>
+
+💰 Revenue
+
+</h6>
+
+
+
+<h1 class="text-info fw-bold">
+
+KES {{total_revenue}}
+
+</h1>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="col-lg-3 col-md-6">
+
+
+<div class="card shadow-lg p-4 text-center">
+
+
+
+<h6>
+
+📈 Occupancy
+
+</h6>
+
+
+
+<h1 class="text-danger fw-bold">
+
+{{occupancy}}%
+
+</h1>
+
+
+
+
+<div class="progress">
+
+
+<div class="progress-bar bg-warning"
+
+style="width:{{occupancy}}%">
+
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- ================= SEAT ANALYTICS ================= -->
+
+
+
+<div class="row mt-5 g-4">
+
+
+
+
+
+<div class="col-md-4">
+
+
+<div class="card shadow p-4 text-center">
+
+
+<h5>
+
+🟢 Available Seats
+
+</h5>
+
+
+<h2 class="text-success">
+
+{{available_seats}}
+
+</h2>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="col-md-4">
+
+
+<div class="card shadow p-4 text-center">
+
+
+<h5>
+
+🔴 Occupied Seats
+
+</h5>
+
+
+<h2 class="text-danger">
+
+{{booked_seats}}
+
+</h2>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="col-md-4">
+
+
+<div class="card shadow p-4 text-center">
+
+
+<h5>
+
+🏛 Total Capacity
+
+</h5>
+
+
+<h2>
+
+{{available_seats + booked_seats}}
+
+</h2>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<hr class="my-5">
+
+
+
+
+
+
+
+<h2 class="fw-bold mb-4">
+
+🎬 Auditorium Shows Management
+
+</h2>
+
+
+
+
+
+
+
+
+
+{% if show_data %}
+
+
+
+<div class="row g-4">
+
+
+
+
+
+{% for item in show_data %}
+
+
+
+
+
+
+<div class="col-xl-4 col-lg-6">
+
+
+
+<div class="card shadow-lg h-100 overflow-hidden">
+
+
+
+
+
+{% if item.show.image %}
+
+
+
+<img
+
+src="{{url_for('static', filename='images/' + item.show.image)}}"
+
+class="card-img-top"
+
+style="height:240px;object-fit:cover;">
+
+
+
+{% else %}
+
+
+
+<img
+
+src="https://via.placeholder.com/500x240?text=SAMS+EVENT"
+
+class="card-img-top"
+
+style="height:240px;object-fit:cover;">
+
+
+
+{% endif %}
+
+
+
+
+
+
+
+<div class="card-body">
+
+
+
+
+
+<h3 class="fw-bold">
+
+🎭 {{item.show.show_name}}
+
+</h3>
+
+
+
+
+
+
+<p>
+
+📅 {{item.show.show_date}}
+
+</p>
+
+
+
+
+<p>
+
+⏰ {{item.show.show_time.strftime('%I:%M %p')}}
+
+</p>
+
+
+
+
+
+
+<hr>
+
+
+
+
+
+
+
+<div class="row text-center mb-3">
+
+
+
+
+
+<div class="col">
+
+
+<h4 class="text-success">
+
+{{item.tickets}}
+
+</h4>
+
+
+<small>
+
+Tickets
+
+</small>
+
+
+</div>
+
+
+
+
+
+
+<div class="col">
+
+
+<h4 class="text-warning">
+
+KES {{item.revenue}}
+
+</h4>
+
+
+<small>
+
+Revenue
+
+</small>
+
+
+</div>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="mb-3">
+
+
+<span class="badge bg-dark">
+
+🏛 Balcony KES {{item.show.balcony_price}}
+
+</span>
+
+
+
+<span class="badge bg-secondary">
+
+
+💺 Ordinary KES {{item.show.ordinary_price}}
+
+</span>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+{% if item.show.status=="Active" %}
+
+
+<span class="badge bg-success">
+
+● Active
+
+</span>
+
+
+
+{% else %}
+
+
+<span class="badge bg-danger">
+
+{{item.show.status}}
+
+</span>
+
+
+{% endif %}
+
+
+
+
+
+
+
+
+
+<div class="d-flex gap-2 mt-4">
+
+
+
+
+
+<a href="/edit_show/{{item.show.id}}"
+
+class="btn btn-outline-primary w-50">
+
+
+✏ Edit
+
+
+</a>
+
+
+
+
+
+
+
+
+<form action="/delete_show/{{item.show.id}}"
+
+method="POST"
+
+class="w-50">
+
+
+
+<button
+
+onclick="return confirm('Delete this show?')"
+
+class="btn btn-outline-danger w-100">
+
+
+🗑 Delete
+
+
+</button>
+
+
+
+</form>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+{% endfor %}
+
+
+
+
+</div>
+
+
+
+
+
+
+
+{% else %}
+
+
+
+
+
+<div class="alert alert-warning text-center p-5">
+
+
+<h3>
+
+No Shows Available
+
+</h3>
+
+
+<p>
+
+Create your first auditorium event.
+
+</p>
+
+
+
+<a href="/create_show"
+
+class="btn btn-warning">
+
+
+Create Show
+
+
+</a>
+
+
+
+</div>
+
+
+
+
+
+
+
+{% endif %}
+
+
+
+
+
+
+{% endblock %}

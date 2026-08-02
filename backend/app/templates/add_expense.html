@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>
+Add Expense
+</title>
+
+
+<style>
+
+body{
+
+    font-family:Arial, sans-serif;
+    background:#f4f6f8;
+    margin:40px;
+
+}
+
+
+.container{
+
+    background:white;
+    width:450px;
+    margin:auto;
+    padding:30px;
+    border-radius:15px;
+
+}
+
+
+
+input, textarea, select{
+
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border-radius:5px;
+    border:1px solid #ccc;
+
+}
+
+
+
+textarea{
+
+    height:100px;
+
+}
+
+
+
+button{
+
+    padding:12px 20px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+
+}
+
+
+
+.save{
+
+    background:green;
+    color:white;
+    width:100%;
+
+}
+
+
+
+.back{
+
+    background:#555;
+    color:white;
+    width:100%;
+
+}
+
+
+
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+
+<div class="container">
+
+
+
+<h1>
+
+Add Show Expense
+
+</h1>
+
+
+
+<hr>
+
+
+
+
+
+<form method="POST">
+
+
+
+
+
+<label>
+
+Select Show
+
+</label>
+
+
+
+<select name="show_id" required>
+
+
+{% for show in shows %}
+
+
+<option value="{{ show.id }}">
+
+{{ show.show_name }}
+
+</option>
+
+
+{% endfor %}
+
+
+
+</select>
+
+
+
+
+
+<br><br>
+
+
+
+
+
+<label>
+
+Expense Type
+
+</label>
+
+
+
+<input
+
+name="expense_type"
+
+placeholder="Example: Sound System"
+
+required>
+
+
+
+
+
+
+<br>
+
+
+
+
+
+<label>
+
+Description
+
+</label>
+
+
+
+<textarea
+
+name="description"
+
+placeholder="Expense details">
+
+</textarea>
+
+
+
+
+
+
+<br>
+
+
+
+
+
+<label>
+
+Amount (KES)
+
+</label>
+
+
+
+<input
+
+type="number"
+
+name="amount"
+
+placeholder="Enter amount"
+
+required>
+
+
+
+
+
+
+<br><br>
+
+
+
+
+<button class="save">
+
+Save Expense
+
+</button>
+
+
+
+
+
+
+</form>
+
+
+
+
+
+<br>
+
+
+
+
+<a href="/accounts">
+
+
+<button class="back">
+
+Back To Accounts
+
+</button>
+
+
+</a>
+
+
+
+
+
+
+</div>
+
+
+
+
+</body>
+
+
+</html>

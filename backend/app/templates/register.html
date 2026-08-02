@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+
+Create SAMS Account
+
+{% endblock %}
+
+
+
+{% block content %}
+
+
+<div class="container">
+
+
+<div class="row justify-content-center">
+
+
+<div class="col-md-6">
+
+
+
+<div class="card shadow p-4 mt-5">
+
+
+
+<h1 class="text-center mb-4">
+
+Create SAMS Account
+
+</h1>
+
+
+
+<p class="text-center text-muted">
+
+Register a new system user
+
+</p>
+
+
+
+
+<form method="POST">
+
+
+
+
+
+<div class="mb-3">
+
+
+<label class="form-label">
+
+Full Name
+
+</label>
+
+
+<input
+
+class="form-control"
+
+name="name"
+
+placeholder="Enter full name"
+
+required>
+
+
+</div>
+
+
+
+
+
+
+<div class="mb-3">
+
+
+<label class="form-label">
+
+Email Address
+
+</label>
+
+
+<input
+
+class="form-control"
+
+name="email"
+
+type="email"
+
+placeholder="Enter email"
+
+required>
+
+
+</div>
+
+
+
+
+
+
+<div class="mb-3">
+
+
+<label class="form-label">
+
+Password
+
+</label>
+
+
+<input
+
+class="form-control"
+
+name="password"
+
+type="password"
+
+placeholder="Create password"
+
+required>
+
+
+</div>
+
+
+
+
+
+
+<div class="mb-3">
+
+
+<label class="form-label">
+
+User Role
+
+</label>
+
+
+<select
+
+class="form-control"
+
+name="role">
+
+
+
+<option value="Manager">
+
+Manager
+
+</option>
+
+
+
+<option value="Salesperson">
+
+Salesperson
+
+</option>
+
+
+
+<option value="Accounts Clerk">
+
+Accounts Clerk
+
+</option>
+
+
+
+</select>
+
+
+</div>
+
+
+
+
+
+
+<button
+
+class="btn btn-success w-100"
+
+type="submit">
+
+
+Create Account
+
+
+</button>
+
+
+
+
+</form>
+
+
+
+
+<hr>
+
+
+
+<p class="text-center">
+
+
+Already have an account?
+
+
+<a href="/login">
+
+Login
+
+</a>
+
+
+</p>
+
+
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+{% endblock %}

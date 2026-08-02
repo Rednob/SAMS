@@ -1,0 +1,556 @@
+/* =====================================
+   SAMS GLOBAL DESIGN SYSTEM
+   Students Auditorium Management System
+===================================== */
+
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+
+html{
+    scroll-behavior:smooth;
+}
+
+
+
+body{
+
+    font-family:'Inter',sans-serif;
+
+    background:#0f1117;
+
+    color:#ffffff;
+
+    overflow-x:hidden;
+
+}
+
+
+
+/* =====================================
+ NAVBAR
+===================================== */
+
+
+.navbar{
+
+    background:
+    linear-gradient(
+        90deg,
+        #090909,
+        #1a1a1a
+    )!important;
+
+
+    padding:18px 0;
+
+    box-shadow:
+    0 5px 25px rgba(0,0,0,.5);
+
+}
+
+
+
+.navbar-brand{
+
+    font-family:'Poppins';
+
+    font-size:34px;
+
+    font-weight:800;
+
+}
+
+
+
+.navbar-brand span{
+
+    color:#d4af37;
+
+}
+
+
+
+.nav-link{
+
+    color:#ddd!important;
+
+    font-weight:600;
+
+    margin:0 10px;
+
+}
+
+
+
+.nav-link:hover{
+
+    color:#d4af37!important;
+
+}
+
+
+
+/* =====================================
+ BUTTONS
+===================================== */
+
+
+.btn-success,
+.primary-btn{
+
+    background:#d4af37!important;
+
+    border:none!important;
+
+    color:#000!important;
+
+    font-weight:700;
+
+    border-radius:30px;
+
+    padding:12px 28px;
+
+}
+
+
+
+.btn-success:hover,
+.primary-btn:hover{
+
+    background:white!important;
+
+    transform:translateY(-3px);
+
+}
+
+
+
+.btn-danger{
+
+    border-radius:30px;
+
+}
+
+
+
+/* =====================================
+ HERO
+===================================== */
+
+
+.hero{
+
+    min-height:85vh;
+
+
+    background:
+
+    linear-gradient(
+    rgba(0,0,0,.65),
+    rgba(0,0,0,.9)
+    ),
+
+    url("https://images.unsplash.com/photo-1503095396549-807759245b35");
+
+
+    background-size:cover;
+
+    background-position:center;
+
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+}
+
+
+
+.hero-content{
+
+    max-width:700px;
+
+}
+
+
+
+.hero h1{
+
+    font-family:'Poppins';
+
+    font-size:75px;
+
+    font-weight:800;
+
+}
+
+
+
+.hero h1 span{
+
+    color:#d4af37;
+
+}
+
+
+
+.hero p{
+
+    font-size:22px;
+
+    color:#ddd;
+
+    line-height:1.7;
+
+    margin:25px 0;
+
+}
+
+
+
+
+/* =====================================
+ GENERAL CARDS
+===================================== */
+
+
+.card{
+
+
+    background:
+    linear-gradient(
+        145deg,
+        #181b23,
+        #111318
+    )!important;
+
+
+    color:white!important;
+
+
+    border:none!important;
+
+
+    border-radius:20px!important;
+
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,.4);
+
+
+    transition:.3s;
+
+
+}
+
+
+
+.card:hover{
+
+
+    transform:translateY(-8px);
+
+
+    box-shadow:
+    0 20px 40px rgba(212,175,55,.2);
+
+
+}
+
+
+
+
+.card-header{
+
+
+    background:#d4af37!important;
+
+    color:#000!important;
+
+    font-weight:700;
+
+
+}
+
+
+
+/* =====================================
+ SHOW CARDS
+===================================== */
+
+
+.card img{
+
+
+    border-radius:20px 20px 0 0;
+
+
+}
+
+
+
+.card-title{
+
+
+    color:#d4af37!important;
+
+    font-family:'Poppins';
+
+}
+
+
+
+
+
+/* =====================================
+ DASHBOARD STAT CARDS
+===================================== */
+
+
+.card h2{
+
+
+    color:#d4af37;
+
+
+    font-weight:800;
+
+
+}
+
+
+
+.card h5,
+.card h6{
+
+
+    color:#ddd;
+
+
+}
+
+
+
+/* =====================================
+ TABLES
+===================================== */
+
+
+.table{
+
+
+    color:white!important;
+
+
+    background:#181b23;
+
+
+}
+
+
+
+.table thead{
+
+
+    background:#d4af37!important;
+
+    color:black!important;
+
+
+}
+
+
+
+.table tbody tr{
+
+
+    border-color:#333;
+
+
+}
+
+
+
+.table tbody tr:hover{
+
+
+    background:#222;
+
+
+}
+
+
+
+
+
+/* =====================================
+ FORMS
+===================================== */
+
+
+.form-control,
+.form-select{
+
+
+    background:#111827!important;
+
+    color:white!important;
+
+    border:1px solid #444!important;
+
+}
+
+
+
+.form-control:focus,
+.form-select:focus{
+
+
+    border-color:#d4af37!important;
+
+
+    box-shadow:
+    0 0 0 .2rem rgba(212,175,55,.25)!important;
+
+
+}
+
+
+
+.form-label{
+
+
+    color:#ddd;
+
+    font-weight:600;
+
+
+}
+
+
+
+
+
+/* =====================================
+ ALERTS
+===================================== */
+
+
+.alert{
+
+
+    border-radius:15px;
+
+
+}
+
+
+
+/* =====================================
+ FOOTER
+===================================== */
+
+
+footer,
+.sams-footer{
+
+
+    background:#080808!important;
+
+
+    color:#aaa;
+
+
+    padding:30px;
+
+
+    margin-top:80px;
+
+
+}
+
+
+
+
+
+/* =====================================
+ ANIMATION
+===================================== */
+
+
+.card,
+.hero-content{
+
+
+animation:fade .7s ease;
+
+
+}
+
+
+
+@keyframes fade{
+
+
+from{
+
+opacity:0;
+
+transform:translateY(25px);
+
+}
+
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+
+}
+
+
+
+
+/* =====================================
+ MOBILE
+===================================== */
+
+
+@media(max-width:768px){
+
+
+.hero h1{
+
+
+font-size:42px;
+
+
+}
+
+
+
+.hero p{
+
+
+font-size:18px;
+
+
+}
+
+
+
+}

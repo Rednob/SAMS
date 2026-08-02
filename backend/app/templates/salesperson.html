@@ -1,0 +1,612 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+
+Salesperson Dashboard
+
+{% endblock %}
+
+
+
+
+
+
+{% block content %}
+
+
+
+
+
+
+<div class="container mt-4">
+
+
+
+
+
+
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+
+
+
+
+<div>
+
+<h1 class="text-success fw-bold">
+
+🎟 Salesperson Dashboard
+
+</h1>
+
+
+<h5>
+
+Welcome, {{ name }}
+
+</h5>
+
+
+</div>
+
+
+
+
+
+
+<div>
+
+
+<a href="/tickets" class="btn btn-success">
+
+
+🎫 Sold Tickets
+
+
+</a>
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<hr>
+
+
+
+
+
+
+
+
+
+<h2 class="text-success mb-4">
+
+
+🎭 Available Shows
+
+
+</h2>
+
+
+
+
+
+
+
+
+
+{% if shows %}
+
+
+
+
+
+
+<div class="row g-4">
+
+
+
+
+
+
+
+{% for show in shows %}
+
+
+
+
+
+
+
+<div class="col-md-4">
+
+
+
+
+
+
+<div class="card shadow h-100">
+
+
+
+
+
+
+
+
+<!-- EVENT IMAGE -->
+
+
+
+{% if show.image %}
+
+
+
+
+
+<img 
+
+
+src="{{ url_for('static', filename='images/' + show.image) }}"
+
+
+class="card-img-top"
+
+
+style="height:220px;object-fit:cover;">
+
+
+
+
+
+
+{% else %}
+
+
+
+
+
+<img
+
+
+src="https://via.placeholder.com/400x220?text=SAMS+EVENT"
+
+
+class="card-img-top"
+
+
+style="height:220px;object-fit:cover;">
+
+
+
+
+
+
+{% endif %}
+
+
+
+
+
+
+
+
+
+<div class="card-body">
+
+
+
+
+
+
+<h4 class="text-success">
+
+
+🎭 {{ show.show_name }}
+
+
+</h4>
+
+
+
+
+
+
+
+<p class="text-muted">
+
+
+{{ show.description or "No description available." }}
+
+
+</p>
+
+
+
+
+
+
+
+
+<hr>
+
+
+
+
+
+
+
+
+<p>
+
+
+📅
+
+<strong>Date:</strong>
+
+
+{{ show.show_date }}
+
+
+</p>
+
+
+
+
+
+
+
+<p>
+
+
+⏰
+
+<strong>Time:</strong>
+
+
+{{ show.show_time.strftime('%I:%M %p') }}
+
+
+</p>
+
+
+
+
+
+
+
+
+
+<div class="row text-center mb-3">
+
+
+
+
+
+<div class="col">
+
+
+<div class="border rounded p-2">
+
+
+<small>
+
+🏛 Balcony
+
+</small>
+
+
+<br>
+
+
+<strong>
+
+KES {{ show.balcony_price }}
+
+</strong>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="col">
+
+
+<div class="border rounded p-2">
+
+
+<small>
+
+💺 Ordinary
+
+</small>
+
+
+<br>
+
+
+<strong>
+
+KES {{ show.ordinary_price }}
+
+</strong>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="alert alert-light text-center">
+
+
+
+🎟 Total Seats:
+
+<strong>
+
+{{ show.balcony_seats + show.ordinary_seats }}
+
+</strong>
+
+
+
+<br>
+
+
+⭐ VIP Reserved:
+
+<strong>
+
+{{ show.complimentary_seats or 0 }}
+
+</strong>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+{% if show.status == "Active" %}
+
+
+
+<span class="badge bg-success">
+
+
+● Active Show
+
+
+</span>
+
+
+
+
+
+{% else %}
+
+
+
+
+
+<span class="badge bg-danger">
+
+
+{{ show.status }}
+
+
+</span>
+
+
+
+
+
+{% endif %}
+
+
+
+
+
+
+
+
+
+<br><br>
+
+
+
+
+
+
+
+
+<a href="/book/{{ show.id }}"
+
+
+class="btn btn-primary w-100">
+
+
+🎫 Select Seats & Sell Ticket
+
+
+</a>
+
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+{% endfor %}
+
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+{% else %}
+
+
+
+
+
+
+
+<div class="alert alert-warning text-center">
+
+
+<h4>
+
+
+No Shows Available
+
+
+</h4>
+
+
+<p>
+
+
+Waiting for manager to create events.
+
+
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+{% endif %}
+
+
+
+
+
+
+
+
+
+<br>
+
+
+
+
+
+
+
+<a href="/logout" class="btn btn-danger">
+
+
+Logout
+
+
+</a>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+{% endblock %}

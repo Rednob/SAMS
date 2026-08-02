@@ -1,0 +1,578 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+
+SAMS Reports
+
+{% endblock %}
+
+
+
+
+{% block content %}
+
+
+
+<div class="container mt-4">
+
+
+
+<h1 class="text-success fw-bold">
+
+📊 SAMS Management Reports
+
+</h1>
+
+
+
+<p class="text-muted">
+
+Financial analysis and performance overview of auditorium shows.
+
+</p>
+
+
+
+<hr>
+
+
+
+
+
+<!-- ================= SUMMARY CARDS ================= -->
+
+
+
+<div class="row g-4">
+
+
+
+
+
+<div class="col-md-4">
+
+
+<div class="card shadow border-success h-100">
+
+
+<div class="card-body text-center">
+
+
+<h5 class="text-success">
+
+💰 Total Revenue
+
+</h5>
+
+
+
+<h2 class="fw-bold">
+
+KES {{ revenue }}
+
+</h2>
+
+
+<p class="text-muted">
+
+Income generated from ticket sales
+
+</p>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="col-md-4">
+
+
+<div class="card shadow border-danger h-100">
+
+
+<div class="card-body text-center">
+
+
+<h5 class="text-danger">
+
+💸 Total Expenses
+
+</h5>
+
+
+
+<h2 class="fw-bold">
+
+KES {{ expenses }}
+
+</h2>
+
+
+<p class="text-muted">
+
+Operational costs
+
+</p>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="col-md-4">
+
+
+<div class="card shadow border-primary h-100">
+
+
+<div class="card-body text-center">
+
+
+<h5 class="text-primary">
+
+📈 Net Profit
+
+</h5>
+
+
+
+<h2 class="fw-bold">
+
+KES {{ profit }}
+
+</h2>
+
+
+<p class="text-muted">
+
+Revenue minus expenses
+
+</p>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<br>
+
+<hr>
+
+
+
+
+
+
+<!-- ================= BEST SHOW ================= -->
+
+
+
+{% if best_show %}
+
+
+
+<div class="alert alert-success shadow">
+
+
+<h4>
+
+🏆 Best Performing Show
+
+</h4>
+
+
+
+<p class="mb-0">
+
+
+<strong>
+
+{{ best_show.show.show_name }}
+
+</strong>
+
+
+generated
+
+
+<strong>
+
+KES {{ best_show.revenue }}
+
+</strong>
+
+
+from ticket sales.
+
+
+
+</p>
+
+
+</div>
+
+
+
+
+{% endif %}
+
+
+
+
+
+
+
+
+<!-- ================= SHOW PERFORMANCE ================= -->
+
+
+
+
+<div class="d-flex justify-content-between align-items-center">
+
+
+<h2 class="text-success">
+
+🎭 Show Performance
+
+</h2>
+
+
+
+<a href="/manager" class="btn btn-outline-success">
+
+← Dashboard
+
+</a>
+
+
+
+</div>
+
+
+
+
+
+
+<br>
+
+
+
+
+
+
+<div class="table-responsive shadow">
+
+
+
+
+
+<table class="table table-hover table-bordered align-middle">
+
+
+
+
+
+<thead class="table-success">
+
+
+<tr>
+
+
+<th>
+Show Name
+</th>
+
+
+<th>
+Date
+</th>
+
+
+<th>
+Tickets Sold
+</th>
+
+
+<th>
+Revenue
+</th>
+
+
+<th>
+Occupancy
+</th>
+
+
+</tr>
+
+
+</thead>
+
+
+
+
+
+
+<tbody>
+
+
+
+
+
+{% for item in show_reports %}
+
+
+
+
+
+<tr>
+
+
+
+<td>
+
+🎭 {{ item.show.show_name }}
+
+</td>
+
+
+
+
+<td>
+
+{{ item.show.show_date }}
+
+</td>
+
+
+
+
+
+<td>
+
+
+<span class="badge bg-success">
+
+{{ item.tickets }}
+
+</span>
+
+
+</td>
+
+
+
+
+
+<td>
+
+KES {{ item.revenue }}
+
+</td>
+
+
+
+
+
+
+<td>
+
+
+{% if item.occupancy >= 75 %}
+
+
+<span class="badge bg-success">
+
+{{ item.occupancy }}%
+
+</span>
+
+
+{% elif item.occupancy >= 40 %}
+
+
+<span class="badge bg-warning">
+
+{{ item.occupancy }}%
+
+</span>
+
+
+{% else %}
+
+
+<span class="badge bg-danger">
+
+{{ item.occupancy }}%
+
+</span>
+
+
+{% endif %}
+
+
+
+</td>
+
+
+
+
+
+
+</tr>
+
+
+
+
+
+
+{% else %}
+
+
+
+
+
+<tr>
+
+
+<td colspan="5" class="text-center">
+
+
+No show records available
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+{% endfor %}
+
+
+
+
+
+</tbody>
+
+
+
+
+
+
+</table>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<br>
+
+
+
+
+
+
+<div class="d-flex gap-3">
+
+
+
+<a href="/manager">
+
+
+<button class="btn btn-secondary">
+
+
+⬅ Back To Dashboard
+
+
+</button>
+
+
+</a>
+
+
+
+
+
+
+<a href="/logout">
+
+
+<button class="btn btn-danger">
+
+
+Logout
+
+
+</button>
+
+
+</a>
+
+
+
+</div>
+
+
+
+
+
+
+
+</div>
+
+
+
+
+{% endblock %}

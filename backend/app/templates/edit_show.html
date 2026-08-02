@@ -1,0 +1,353 @@
+{% extends "base.html" %}
+
+{% block title %}
+Edit Show | SAMS
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="card shadow-lg border-0 rounded-4">
+
+        <!-- HEADER -->
+        <div class="card-header bg-success text-white p-4 rounded-top-4">
+
+            <h2 class="fw-bold mb-1">
+                🎭 Edit Auditorium Show
+            </h2>
+
+            <p class="mb-0">
+                Update event details, poster, pricing and status.
+            </p>
+
+        </div>
+
+        <div class="card-body p-4">
+
+            <form method="POST" enctype="multipart/form-data">
+
+                <!-- SHOW POSTER -->
+                <div class="text-center mb-5">
+
+                    {% if show.image %}
+
+                    <img
+                        src="{{ url_for('static', filename='images/' + show.image) }}"
+                        class="img-fluid rounded shadow"
+                        style="max-width:500px;height:260px;object-fit:cover;">
+
+                    {% else %}
+
+                    <img
+                        src="https://via.placeholder.com/500x260?text=No+Poster"
+                        class="img-fluid rounded shadow">
+
+                    {% endif %}
+
+                </div>
+
+                <!-- CHANGE IMAGE -->
+                <div class="mb-4">
+
+                    <label class="form-label fw-bold">
+
+                        🎨 Replace Show Poster
+
+                    </label>
+
+                    <input
+                        type="file"
+                        class="form-control"
+                        name="image"
+                        accept="image/*">
+
+                    <small class="text-muted">
+
+                        Leave empty if you don't want to change the current poster.
+
+                    </small>
+
+                </div>
+
+                <!-- BASIC DETAILS -->
+
+                <h4 class="text-success fw-bold">
+
+                    📌 Basic Information
+
+                </h4>
+
+                <hr>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label fw-semibold">
+
+                            Show Name
+
+                        </label>
+
+                        <input
+                            class="form-control"
+                            name="show_name"
+                            value="{{ show.show_name }}"
+                            required>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label fw-semibold">
+
+                            Status
+
+                        </label>
+
+                        <select class="form-select" name="status">
+
+                            <option value="Active"
+                                {% if show.status=="Active" %}selected{% endif %}>
+                                🟢 Active
+                            </option>
+
+                            <option value="Completed"
+                                {% if show.status=="Completed" %}selected{% endif %}>
+                                ✅ Completed
+                            </option>
+
+                            <option value="Cancelled"
+                                {% if show.status=="Cancelled" %}selected{% endif %}>
+                                🔴 Cancelled
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <label class="form-label fw-semibold">
+
+                        Description
+
+                    </label>
+
+                    <textarea
+                        class="form-control"
+                        rows="4"
+                        name="description">{{ show.description }}</textarea>
+
+                </div>
+
+                <!-- DATE -->
+
+                <h4 class="text-success fw-bold">
+
+                    📅 Event Schedule
+
+                </h4>
+
+                <hr>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+
+                            Show Date
+
+                        </label>
+
+                        <input
+                            type="date"
+                            class="form-control"
+                            name="show_date"
+                            value="{{ show.show_date }}"
+                            required>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+
+                            Show Time
+
+                        </label>
+
+                        <input
+                            type="time"
+                            class="form-control"
+                            name="show_time"
+                            value="{{ show.show_time.strftime('%H:%M') }}"
+                            required>
+
+                    </div>
+
+                </div>
+
+                <!-- PRICES -->
+
+                <h4 class="text-success fw-bold mt-4">
+
+                    🎟 Ticket Prices
+
+                </h4>
+
+                <hr>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+
+                            Balcony Price (KES)
+
+                        </label>
+
+                        <input
+                            type="number"
+                            step="0.01"
+                            class="form-control"
+                            name="balcony_price"
+                            value="{{ show.balcony_price }}"
+                            required>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+
+                            Ordinary Price (KES)
+
+                        </label>
+
+                        <input
+                            type="number"
+                            step="0.01"
+                            class="form-control"
+                            name="ordinary_price"
+                            value="{{ show.ordinary_price }}"
+                            required>
+
+                    </div>
+
+                </div>
+
+                <!-- SEATS -->
+
+                <h4 class="text-success fw-bold mt-4">
+
+                    💺 Seat Summary
+
+                </h4>
+
+                <hr>
+
+                <div class="row text-center">
+
+                    <div class="col-md-4">
+
+                        <div class="card shadow-sm border-success">
+
+                            <div class="card-body">
+
+                                <h6>Balcony</h6>
+
+                                <h2 class="text-success">
+
+                                    {{ show.balcony_seats }}
+
+                                </h2>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <div class="card shadow-sm border-primary">
+
+                            <div class="card-body">
+
+                                <h6>Ordinary</h6>
+
+                                <h2 class="text-primary">
+
+                                    {{ show.ordinary_seats }}
+
+                                </h2>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <div class="card shadow-sm border-warning">
+
+                            <div class="card-body">
+
+                                <h6>VIP</h6>
+
+                                <h2 class="text-warning">
+
+                                    {{ show.complimentary_seats }}
+
+                                </h2>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="alert alert-info mt-4">
+
+                    <strong>Notice</strong><br>
+
+                    Seat capacity cannot be edited after tickets have been created. To change seating arrangements, create a new show.
+
+                </div>
+
+                <div class="d-flex justify-content-between mt-5">
+
+                    <a href="/manager" class="btn btn-outline-secondary btn-lg">
+
+                        ← Back
+
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="btn btn-success btn-lg px-5">
+
+                        💾 Update Show
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

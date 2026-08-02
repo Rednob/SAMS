@@ -1,0 +1,749 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+
+SAMS Official Ticket
+
+{% endblock %}
+
+
+
+
+
+{% block content %}
+
+
+
+
+<div class="container mt-4">
+
+
+
+
+
+<div class="row justify-content-center">
+
+
+
+
+
+<div class="col-md-7">
+
+
+
+
+
+
+<div class="card shadow-lg border-0">
+
+
+
+
+
+
+<div class="card-header bg-success text-white text-center">
+
+
+
+<h1 class="mb-0">
+
+🎭 SAMS
+
+</h1>
+
+
+<p class="mb-0">
+
+Students Auditorium Management System
+
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="card-body p-4">
+
+
+
+
+
+
+
+<h3 class="text-center">
+
+
+OFFICIAL EVENT TICKET
+
+
+</h3>
+
+
+
+
+
+
+
+<hr>
+
+
+
+
+
+
+
+
+
+{% if ticket.status == "Booked" %}
+
+
+
+<div class="alert alert-success text-center">
+
+
+<h4>
+
+✅ Booking Confirmed
+
+</h4>
+
+
+<p class="mb-0">
+
+Your seat has been successfully reserved.
+
+</p>
+
+
+</div>
+
+
+
+
+
+{% else %}
+
+
+
+
+<div class="alert alert-danger text-center">
+
+
+<h4>
+
+❌ Ticket Cancelled
+
+</h4>
+
+
+<p class="mb-0">
+
+This ticket is no longer valid.
+
+</p>
+
+
+</div>
+
+
+
+
+{% endif %}
+
+
+
+
+
+
+
+
+
+<!-- TICKET NUMBER -->
+
+
+
+<div class="text-center mb-4">
+
+
+
+<h5>
+
+Ticket Number
+
+</h5>
+
+
+
+
+<h2 class="text-success fw-bold">
+
+
+{{ ticket.ticket_number }}
+
+
+</h2>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<hr>
+
+
+
+
+
+
+
+
+
+<!-- CUSTOMER DETAILS -->
+
+
+
+<h4 class="text-success">
+
+👤 Customer Information
+
+</h4>
+
+
+
+
+
+
+<div class="card bg-light p-3">
+
+
+
+
+
+<p>
+
+<strong>Name:</strong>
+
+{{ ticket.customer_name }}
+
+</p>
+
+
+
+
+
+<p>
+
+<strong>Email:</strong>
+
+{{ ticket.customer_email or "N/A" }}
+
+</p>
+
+
+
+
+
+
+<p>
+
+<strong>Status:</strong>
+
+
+{% if ticket.status == "Booked" %}
+
+
+<span class="badge bg-success">
+
+BOOKED
+
+</span>
+
+
+{% else %}
+
+
+<span class="badge bg-danger">
+
+CANCELLED
+
+</span>
+
+
+{% endif %}
+
+
+
+</p>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<hr>
+
+
+
+
+
+
+
+<!-- SHOW DETAILS -->
+
+
+
+<h4 class="text-success">
+
+🎬 Event Details
+
+</h4>
+
+
+
+
+
+<div class="card bg-light p-3">
+
+
+
+<p>
+
+<strong>Show:</strong>
+
+{{ show.show_name }}
+
+</p>
+
+
+
+
+
+
+<p>
+
+<strong>Date:</strong>
+
+{{ show.show_date }}
+
+</p>
+
+
+
+
+
+
+<p>
+
+<strong>Time:</strong>
+
+{{ show.show_time.strftime('%I:%M %p') }}
+
+</p>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<hr>
+
+
+
+
+
+
+
+
+
+<!-- SEAT DETAILS -->
+
+
+
+<h4 class="text-success">
+
+💺 Seat Information
+
+</h4>
+
+
+
+
+
+
+
+<div class="card bg-light p-3">
+
+
+
+
+
+<p>
+
+<strong>Seat Number:</strong>
+
+{{ seat.seat_number }}
+
+</p>
+
+
+
+
+
+<p>
+
+<strong>Category:</strong>
+
+
+{% if seat.seat_type == "Balcony" %}
+
+
+🏛 Balcony
+
+
+{% else %}
+
+
+💺 Ordinary
+
+
+{% endif %}
+
+
+</p>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<hr>
+
+
+
+
+
+
+
+
+
+<!-- PAYMENT -->
+
+
+
+<h4 class="text-success">
+
+💰 Payment Details
+
+</h4>
+
+
+
+
+
+
+<h2 class="text-center text-success">
+
+
+KES {{ ticket.ticket_price }}
+
+
+</h2>
+
+
+
+
+
+
+{% if ticket.status == "Cancelled" %}
+
+
+
+
+<hr>
+
+
+
+
+
+<div class="alert alert-danger">
+
+
+
+<h5>
+
+Refund Information
+
+</h5>
+
+
+
+
+
+<p>
+
+<strong>Refund Amount:</strong>
+
+KES {{ ticket.refund_amount }}
+
+</p>
+
+
+
+
+
+<p>
+
+<strong>Cancelled On:</strong>
+
+
+{{ ticket.cancelled_date.strftime('%d %B %Y %H:%M') }}
+
+</p>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+{% else %}
+
+
+
+
+<p class="text-center">
+
+
+<strong>Booking Date:</strong>
+
+
+{{ ticket.booking_date.strftime('%d %B %Y %H:%M') }}
+
+
+</p>
+
+
+
+
+
+
+{% endif %}
+
+
+
+
+
+
+
+
+
+<hr>
+
+
+
+
+
+
+
+
+<div class="text-center">
+
+
+
+
+
+<button
+
+onclick="window.print()"
+
+class="btn btn-success btn-lg w-100">
+
+
+🖨 Print Official Ticket
+
+
+</button>
+
+
+
+
+
+
+
+<br><br>
+
+
+
+
+
+
+
+<a href="/salesperson">
+
+
+<button
+
+class="btn btn-outline-secondary w-100">
+
+
+⬅ Back To Dashboard
+
+
+</button>
+
+
+</a>
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="card-footer text-center text-muted">
+
+
+Thank you for choosing SAMS 🎭
+
+<br>
+
+Please keep this ticket for entry.
+
+</div>
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+<style>
+
+
+@media print {
+
+
+.btn,
+
+.navbar,
+
+footer {
+
+
+display:none !important;
+
+
+}
+
+
+.card {
+
+
+box-shadow:none !important;
+
+
+border:1px solid #000 !important;
+
+
+}
+
+
+}
+
+
+</style>
+
+
+
+
+
+{% endblock %}
