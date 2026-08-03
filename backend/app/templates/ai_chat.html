@@ -1,0 +1,519 @@
+{% extends "base.html" %}
+
+{% block title %}
+AI Assistant - {{ show.show_name }}
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            
+            <!-- Agent Header -->
+            <div class="card shadow-lg border-0 mb-4" style="background:linear-gradient(135deg, #1A1A1A 0%, #222222 100%); border:1px solid rgba(201,168,76,0.15) !important;">
+                <div class="card-body py-3">
+                    <div class="d-flex align-items-center">
+                        <div class="avatar-container me-3">
+                            {% if agent.agent_avatar %}
+                            <img src="{{ url_for('static', filename='avatars/' + agent.agent_avatar) }}" 
+                                 class="rounded-circle" width="60" height="60" alt="Agent">
+                            {% else %}
+                            <div class="avatar-placeholder rounded-circle d-flex align-items-center justify-content-center" 
+                                 style="width:60px;height:60px;font-size:24px;color:white; background:linear-gradient(135deg, #C9A84C, #D4AF37);">
+                                🤖
+                            </div>
+                            {% endif %}
+                        </div>
+                        <div>
+                            <h4 class="mb-0" style="color:#D4AF37;">{{ agent.agent_name or agent.full_name }}</h4>
+                            <small style="color:#D4C8A8;">
+                                🌟 Your AI Booking Assistant • 
+                                <span class="badge" style="background:rgba(76,175,80,0.2); color:#4CAF50;">Online</span>
+                            </small>
+                            <br>
+                            <small style="color:#D4C8A8;">
+                                💰 Commission: {{ agent.commission_rate }}%
+                            </small>
+                        </div>
+                        <div class="ms-auto">
+                            <a href="{{ url_for('main.customer_dashboard') }}" class="btn btn-outline-gold btn-sm">
+                                ← Back
+                            </a>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <small style="color:#D4C8A8;">
+                            🎭 Helping you book: <strong style="color:#D4AF37;">{{ show.show_name }}</strong>
+                        </small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Chat Messages -->
+            <div class="card shadow-lg border-0 mb-4" style="background:linear-gradient(135deg, #1A1A1A 0%, #222222 100%); border:1px solid rgba(201,168,76,0.15) !important;">
+                <div class="card-body p-4" id="chatContainer">
+                    <div id="messageArea" style="height: 350px; overflow-y: auto; padding-right: 8px;">
+                        {% for msg in messages %}
+                            {% if msg.sender_type == 'system' %}
+                                <div class="text-center my-3">
+                                    <span class="badge px-4 py-2" style="background:rgba(201,168,76,0.1); color:#D4C8A8; border:1px solid rgba(201,168,76,0.1); white-space:pre-wrap;">{{ msg.message }}</span>
+                                </div>
+                            {% elif msg.sender_type == 'agent' %}
+                                <div class="d-flex mb-3">
+                                    <div class="avatar-circle me-2 flex-shrink-0" style="width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center; background:linear-gradient(135deg, #C9A84C, #D4AF37); color:#0A0A0A;">
+                                        🤖
+                                    </div>
+                                    <div class="message-bubble agent-message" style="background:rgba(26,26,26,0.9); border:1px solid rgba(201,168,76,0.1); padding:12px 18px; border-radius:12px; border-top-left-radius:4px; max-width:80%;">
+                                        <div class="mb-1" style="color:#D4AF37;"><strong>{{ agent.agent_name or agent.full_name }}</strong></div>
+                                        <div class="message-text" style="white-space:pre-wrap; color:#D4C8A8;">{{ msg.message }}</div>
+                                        <small style="color:#888888;">{{ msg.created_at.strftime('%I:%M %p') }}</small>
+                                    </div>
+                                </div>
+                            {% elif msg.sender_type == 'customer' %}
+                                <div class="d-flex justify-content-end mb-3">
+                                    <div class="message-bubble customer-message" style="background:linear-gradient(135deg, #C9A84C, #D4AF37); padding:12px 18px; border-radius:12px; border-top-right-radius:4px; max-width:80%; color:#0A0A0A;">
+                                        <div class="message-text" style="white-space:pre-wrap;">{{ msg.message }}</div>
+                                        <small style="color:#0A0A0A; opacity:0.7;">{{ msg.created_at.strftime('%I:%M %p') }}</small>
+                                    </div>
+                                    <div class="avatar-circle ms-2 flex-shrink-0" style="width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center; background:#333; color:#D4AF37;">
+                                        👤
+                                    </div>
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                        
+                        <div id="typingIndicator" style="display:none;">
+                            <div class="d-flex mb-3">
+                                <div class="avatar-circle me-2 flex-shrink-0" style="width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center; background:linear-gradient(135deg, #C9A84C, #D4AF37); color:#0A0A0A;">
+                                    🤖
+                                </div>
+                                <div class="bg-light rounded-3 p-3" style="background:rgba(26,26,26,0.9) !important; border:1px solid rgba(201,168,76,0.1);">
+                                    <div class="typing-dots">
+                                        <span></span><span></span><span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Seat Map Area -->
+            <div id="seatMapContainer" style="display:none;">
+                <div class="card shadow-lg border-0 mb-4" style="background:linear-gradient(135deg, #1A1A1A 0%, #222222 100%); border:1px solid rgba(201,168,76,0.15) !important;">
+                    <div class="card-header" style="background:rgba(201,168,76,0.08); border-bottom:1px solid rgba(201,168,76,0.1);">
+                        <h5 class="mb-0" style="color:#D4AF37;">🗺️ Seat Map - Click on seats to select/deselect</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="seatMapArea" class="mt-2"></div>
+                        <div id="selectedDisplay" class="mt-3 p-2 rounded" style="display:none; background:rgba(76,175,80,0.1); border:1px solid rgba(76,175,80,0.2);">
+                            ✅ Selected Seats: <span id="selectedList" style="color:#D4AF37;"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Guided Options / Buttons Area -->
+            <div class="card shadow-lg border-0" style="background:linear-gradient(135deg, #1A1A1A 0%, #222222 100%); border:1px solid rgba(201,168,76,0.15) !important;">
+                <div class="card-body">
+                    <div id="optionsArea" class="d-flex flex-wrap gap-2">
+                        <div id="loadingOptions" style="color:#D4C8A8;">Loading options...</div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+<style>
+.message-bubble {
+    max-width: 80%;
+    padding: 12px 18px;
+    border-radius: 18px;
+    margin-bottom: 10px;
+    word-wrap: break-word;
+    line-height: 1.6;
+}
+.avatar-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.option-btn {
+    padding: 10px 20px;
+    border-radius: 25px;
+    border: none;
+    font-weight: 600;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+.option-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+.option-btn-primary { background: #0d6efd; color: white; }
+.option-btn-success { background: linear-gradient(135deg, #C9A84C, #D4AF37); color: #0A0A0A; }
+.option-btn-danger { background: #dc3545; color: white; }
+.option-btn-secondary { background: #6c757d; color: white; }
+.option-btn-info { background: #0dcaf0; color: #212529; }
+.option-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.seat-btn {
+    width: 55px;
+    height: 45px;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.seat-btn:hover:not(:disabled) {
+    transform: scale(1.1);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+}
+.seat-btn:disabled { cursor: not-allowed; opacity: 0.6; }
+.seat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    gap: 8px;
+    max-width: 100%;
+}
+
+.typing-dots {
+    display: inline-flex;
+    gap: 4px;
+}
+.typing-dots span {
+    width: 8px;
+    height: 8px;
+    background: #D4AF37;
+    border-radius: 50%;
+    animation: typingBounce 1.4s infinite ease-in-out;
+}
+.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingBounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+    30% { transform: translateY(-8px); opacity: 1; }
+}
+
+.btn-outline-gold {
+    border: 2px solid #D4AF37 !important;
+    color: #D4AF37 !important;
+    background: transparent !important;
+}
+.btn-outline-gold:hover {
+    background: #D4AF37 !important;
+    color: #0A0A0A !important;
+}
+</style>
+
+<script>
+const conversationId = "{{ conversation.id }}";
+let selectedSeats = [];
+
+console.log('🔵 Page loaded, conversationId:', conversationId);
+
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('🔵 DOM loaded, conversationId:', conversationId);
+    loadInitialOptions();
+    scrollToBottom();
+});
+
+function loadInitialOptions() {
+    const options = [
+        {id: 'book', label: '🎟️ Book Tickets', class: 'option-btn-success'},
+        {id: 'seat_map', label: '🗺️ View Seat Map', class: 'option-btn-info'},
+        {id: 'availability', label: '🔍 Check Availability', class: 'option-btn-primary'},
+        {id: 'info', label: '📋 Show Info', class: 'option-btn-secondary'},
+        {id: 'cancel', label: '❌ Cancel', class: 'option-btn-danger'}
+    ];
+    renderOptions(options);
+}
+
+function renderOptions(options) {
+    const container = document.getElementById('optionsArea');
+    container.innerHTML = '';
+    
+    if (!options || options.length === 0) {
+        container.innerHTML = '<div style="color:#D4C8A8;">No actions available.</div>';
+        return;
+    }
+    
+    options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = `option-btn ${opt.class || 'option-btn-secondary'}`;
+        btn.textContent = opt.label;
+        btn.dataset.action = opt.id;
+        btn.onclick = function() {
+            const action = this.dataset.action;
+            console.log('🔘 Button clicked:', action, 'Current selectedSeats:', selectedSeats);
+            
+            if (action === 'confirm_seats') {
+                if (selectedSeats.length === 0) {
+                    console.log('❌ No seats selected!');
+                    addMessageToChat('system', '⚠️ Please select at least one seat first by clicking on available (🟢) seats.');
+                    return;
+                }
+                console.log('✅ Confirming ' + selectedSeats.length + ' seats:', selectedSeats);
+                sendAction(action);
+            } else {
+                sendAction(action);
+            }
+        };
+        container.appendChild(btn);
+    });
+}
+
+function sendAction(action, extraData = null) {
+    const buttons = document.querySelectorAll('.option-btn');
+    buttons.forEach(btn => btn.disabled = true);
+    showTyping();
+    
+    const payload = { action: action, conversation_id: conversationId };
+    if (extraData) Object.assign(payload, extraData);
+    
+    console.log('📤 Sending:', payload);
+    
+    fetch('/customer/chat', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(payload)
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log('📥 Received:', data);
+        hideTyping();
+        
+        if (data.message) addMessageToChat('agent', data.message);
+        
+        // Update selected seats from response
+        if (data.context && data.context.selected_seats !== undefined) {
+            selectedSeats = data.context.selected_seats;
+            console.log('✅ Selected seats updated from server:', selectedSeats);
+            updateSelectedDisplay();
+        }
+        
+        if (data.options && data.options.options) {
+            renderOptions(data.options.options);
+        } else {
+            renderOptions([
+                {id: 'book', label: '🎟️ Book Tickets', class: 'option-btn-success'},
+                {id: 'seat_map', label: '🗺️ View Seat Map', class: 'option-btn-info'},
+                {id: 'availability', label: '🔍 Check Availability', class: 'option-btn-primary'},
+                {id: 'cancel', label: '❌ Cancel', class: 'option-btn-danger'}
+            ]);
+        }
+        
+        if (data.seat_map) {
+            renderSeatMap(data.seat_map);
+        } else {
+            document.getElementById('seatMapContainer').style.display = 'none';
+        }
+        
+        if (data.intent === 'dashboard' && data.redirect) {
+            setTimeout(() => { window.location.href = data.redirect; }, 2000);
+        }
+        
+        buttons.forEach(btn => btn.disabled = false);
+    })
+    .catch(error => {
+        hideTyping();
+        console.error('❌ Error:', error);
+        addMessageToChat('system', 'Sorry, I encountered an error. Please try again.');
+        buttons.forEach(btn => btn.disabled = false);
+    });
+}
+
+function renderSeatMap(seatMap) {
+    const container = document.getElementById('seatMapArea');
+    const mainContainer = document.getElementById('seatMapContainer');
+    const displayContainer = document.getElementById('selectedDisplay');
+    const listContainer = document.getElementById('selectedList');
+    
+    if (!container) return;
+    
+    // Extract selected IDs from the seatMap
+    selectedSeats = [];
+    seatMap.forEach(seat => {
+        if (seat.selected) {
+            selectedSeats.push(seat.id);
+        }
+    });
+    console.log('🎯 Selected from map:', selectedSeats);
+    console.log('🎯 Full seatMap:', seatMap);
+    
+    mainContainer.style.display = 'block';
+    container.innerHTML = '';
+    
+    if (!seatMap || seatMap.length === 0) {
+        container.innerHTML = '<div style="color:#D4C8A8;">No seats available.</div>';
+        return;
+    }
+    
+    // Create seat grid
+    const grid = document.createElement('div');
+    grid.className = 'seat-grid';
+    
+    let selectedCount = 0;
+    
+    seatMap.forEach(seat => {
+        const seatBtn = document.createElement('button');
+        seatBtn.className = 'seat-btn';
+        seatBtn.dataset.seatId = seat.id;
+        seatBtn.textContent = seat.number;
+        
+        const isSelected = seat.selected;
+        console.log('🎯 Seat ' + seat.number + ' selected:', isSelected);
+        
+        if (isSelected) {
+            selectedCount++;
+            seatBtn.className += ' selected';
+            seatBtn.style.backgroundColor = '#198754';
+            seatBtn.style.color = 'white';
+            seatBtn.style.borderColor = 'white';
+            seatBtn.style.borderWidth = '2px';
+            seatBtn.textContent = '✅ ' + seat.number;
+            seatBtn.onclick = function() {
+                console.log('🔄 Deselecting seat:', seat.id);
+                // Remove from selectedSeats array
+                const index = selectedSeats.indexOf(seat.id);
+                if (index > -1) {
+                    selectedSeats.splice(index, 1);
+                }
+                console.log('📊 After deselect, selectedSeats:', selectedSeats);
+                updateSelectedDisplay();
+                sendAction('select_seat', {seat_id: seat.id});
+            };
+        } else if (seat.status === 'booked') {
+            seatBtn.style.backgroundColor = '#dc3545';
+            seatBtn.style.color = 'white';
+            seatBtn.style.opacity = '0.6';
+            seatBtn.disabled = true;
+            seatBtn.textContent = '🔴 ' + seat.number;
+        } else if (seat.status === 'vip') {
+            seatBtn.style.backgroundColor = '#ffc107';
+            seatBtn.style.color = '#212529';
+            seatBtn.disabled = true;
+            seatBtn.textContent = '🟡 ' + seat.number;
+        } else {
+            seatBtn.style.backgroundColor = '#198754';
+            seatBtn.style.color = 'white';
+            seatBtn.onclick = function() {
+                console.log('🔄 Selecting seat:', seat.id);
+                // Add to selectedSeats array
+                if (!selectedSeats.includes(seat.id)) {
+                    selectedSeats.push(seat.id);
+                }
+                console.log('📊 After select, selectedSeats:', selectedSeats);
+                updateSelectedDisplay();
+                sendAction('select_seat', {seat_id: seat.id});
+            };
+            seatBtn.textContent = '🟢 ' + seat.number;
+        }
+        grid.appendChild(seatBtn);
+    });
+    
+    container.appendChild(grid);
+    
+    // Update selected display
+    if (selectedCount > 0) {
+        displayContainer.style.display = 'block';
+        const selectedNumbers = seatMap.filter(s => s.selected).map(s => s.number);
+        listContainer.textContent = selectedNumbers.join(', ');
+    } else {
+        displayContainer.style.display = 'none';
+    }
+    
+    // Add legend
+    const legend = document.createElement('div');
+    legend.className = 'd-flex gap-3 mt-3 flex-wrap';
+    legend.style.color = '#D4C8A8';
+    legend.innerHTML = `
+        <span><span class="badge" style="background:#198754;">🟢</span> Available</span>
+        <span><span class="badge" style="background:#ffc107;color:#212529;">🟡</span> VIP</span>
+        <span><span class="badge" style="background:#dc3545;">🔴</span> Booked</span>
+        <span><span class="badge" style="background:#198754;border:2px solid white;color:white;">✅</span> Selected</span>
+        <span class="fw-bold" style="color:#D4AF37;">Selected: ${selectedCount} seats</span>
+    `;
+    container.appendChild(legend);
+}
+
+function updateSelectedDisplay() {
+    console.log('🔄 Update display with selectedSeats:', selectedSeats);
+    const displayContainer = document.getElementById('selectedDisplay');
+    const listContainer = document.getElementById('selectedList');
+    if (displayContainer && listContainer) {
+        if (selectedSeats.length > 0) {
+            displayContainer.style.display = 'block';
+            // We'll update the actual list in the next renderSeatMap call
+        } else {
+            displayContainer.style.display = 'none';
+        }
+    }
+}
+
+function addMessageToChat(sender, message) {
+    const chatArea = document.getElementById('messageArea');
+    if (!chatArea) return;
+    const messageDiv = document.createElement('div');
+    const time = new Date().toLocaleTimeString();
+    
+    if (sender === 'system') {
+        messageDiv.className = 'text-center my-3';
+        messageDiv.innerHTML = `<span class="badge px-4 py-2" style="background:rgba(201,168,76,0.1); color:#D4C8A8; border:1px solid rgba(201,168,76,0.1); white-space:pre-wrap;">${message}</span>`;
+    } else if (sender === 'agent') {
+        messageDiv.className = 'd-flex mb-3';
+        messageDiv.innerHTML = `
+            <div class="avatar-circle me-2 flex-shrink-0" style="width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center; background:linear-gradient(135deg, #C9A84C, #D4AF37); color:#0A0A0A;">🤖</div>
+            <div class="message-bubble agent-message" style="background:rgba(26,26,26,0.9); border:1px solid rgba(201,168,76,0.1); padding:12px 18px; border-radius:12px; border-top-left-radius:4px; max-width:80%;">
+                <div class="message-text" style="white-space:pre-wrap; color:#D4C8A8;">${message}</div>
+                <small style="color:#888888;">${time}</small>
+            </div>
+        `;
+    } else if (sender === 'customer') {
+        messageDiv.className = 'd-flex justify-content-end mb-3';
+        messageDiv.innerHTML = `
+            <div class="message-bubble customer-message" style="background:linear-gradient(135deg, #C9A84C, #D4AF37); padding:12px 18px; border-radius:12px; border-top-right-radius:4px; max-width:80%; color:#0A0A0A;">
+                <div class="message-text" style="white-space:pre-wrap;">${message}</div>
+                <small style="color:#0A0A0A; opacity:0.7;">${time}</small>
+            </div>
+            <div class="avatar-circle ms-2 flex-shrink-0" style="width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center; background:#333; color:#D4AF37;">👤</div>
+        `;
+    }
+    chatArea.appendChild(messageDiv);
+    chatArea.scrollTop = chatArea.scrollHeight;
+}
+
+function showTyping() {
+    const indicator = document.getElementById('typingIndicator');
+    if (indicator) {
+        indicator.style.display = 'block';
+        const chatArea = document.getElementById('messageArea');
+        if (chatArea) chatArea.scrollTop = chatArea.scrollHeight;
+    }
+}
+
+function hideTyping() {
+    const indicator = document.getElementById('typingIndicator');
+    if (indicator) indicator.style.display = 'none';
+}
+
+function scrollToBottom() {
+    const chatArea = document.getElementById('messageArea');
+    if (chatArea) chatArea.scrollTop = chatArea.scrollHeight;
+}
+</script>
+
+{% endblock %}

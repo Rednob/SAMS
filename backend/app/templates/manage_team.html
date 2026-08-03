@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block title %}
+Manage Team - {{ show.show_name }}
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="text-success">👥 Manage Sales Team</h1>
+            <h4>{{ show.show_name }}</h4>
+            <p class="text-muted">{{ show.show_date }} • {{ show.show_time.strftime('%I:%M %p') }}</p>
+        </div>
+        <a href="{{ url_for('main.manager') }}" class="btn btn-outline-secondary">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    <div class="row">
+        <!-- Current Team Members -->
+        <div class="col-md-7">
+            <div class="card shadow border-0">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">👥 Current Sales Team ({{ show.sales_team|selectattr('is_active')|list|length }})</h5>
+                </div>
+                <div class="card-body">
+                    {% set active_team = show.sales_team|selectattr('is_active')|list %}
+                    {% if active_team %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Agent</th>
+                                    <th>Name</th>
+                                    <th>Tickets Sold</th>
+                                    <th>Revenue</th>
+                                    <th>Commission</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for member in active_team %}
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="rounded-circle bg-success text-white p-2 me-2" 
+                                                  style="width:35px;height:35px;display:inline-flex;align-items:center;justify-content:center;">
+                                                🤖
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <strong>{{ member.salesperson.agent_name or member.salesperson.full_name }}</strong>
+                                        <br>
+                                        <small class="text-muted">{{ member.salesperson.email }}</small>
+                                    </td>
+                                    <td>{{ member.tickets_sold }}</td>
+                                    <td>KES {{ "{:,.2f}".format(member.total_revenue|float) }}</td>
+                                    <td>KES {{ "{:,.2f}".format(member.commission_earned|float) }}</td>
+                                    <td>
+                                        <form action="{{ url_for('main.remove_salesperson_from_show', show_id=show.id, member_id=member.id) }}" 
+                                              method="POST" style="display:inline;">
+                                            <button type="submit" class="btn btn-danger btn-sm" 
+                                                    onclick="return confirm('Remove this salesperson from this show?')">
+                                                Remove
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="alert alert-info text-center">
+                        <h5>No sales team assigned yet</h5>
+                        <p>Add salespersons below to build your team for this show.</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Salespersons -->
+        <div class="col-md-5">
+            <div class="card shadow border-0">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">➕ Add Salesperson</h5>
+                </div>
+                <div class="card-body">
+                    <form action="{{ url_for('main.add_salesperson_to_show', show_id=show.id) }}" method="POST">
+                        <div class="mb-3">
+                            <label class="form-label">Select Salesperson</label>
+                            <select class="form-select" name="salesperson_id" required>
+                                <option value="">Choose a salesperson...</option>
+                                {% for salesperson in available_salespersons %}
+                                <option value="{{ salesperson.id }}">
+                                    {{ salesperson.agent_name or salesperson.full_name }} 
+                                    ({{ salesperson.email }})
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            Add to Team
+                        </button>
+                    </form>
+                    
+                    {% if not available_salespersons %}
+                    <div class="alert alert-warning mt-3">
+                        <small>No available salespersons. All salespersons are already assigned to this show.</small>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="card shadow border-0 mt-4">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">📊 Team Performance</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-4">
+                            <h3>{{ show.sales_team|selectattr('is_active')|list|length }}</h3>
+                            <small class="text-muted">Team Members</small>
+                        </div>
+                        <div class="col-4">
+                            <h3>{{ show.sales_team|selectattr('is_active')|sum(attribute='tickets_sold') }}</h3>
+                            <small class="text-muted">Total Tickets</small>
+                        </div>
+                        <div class="col-4">
+                            <h3>KES {{ show.sales_team|selectattr('is_active')|sum(attribute='total_revenue')|float|round(2) }}</h3>
+                            <small class="text-muted">Total Revenue</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

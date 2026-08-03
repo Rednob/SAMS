@@ -1,612 +1,254 @@
 {% extends "base.html" %}
 
-
 {% block title %}
-
 Salesperson Dashboard
-
 {% endblock %}
-
-
-
-
-
 
 {% block content %}
 
+<div class="container mt-4 dashboard-salesperson">
 
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 style="font-family:'Playfair Display',serif; font-size:32px; color:#FFFFFF;">
+                🎟 <span style="color:#D4AF37;">Salesperson Dashboard</span>
+            </h1>
+            <p style="color:#D4C8A8;">Welcome, <strong style="color:#D4AF37;">{{ name }}</strong></p>
+        </div>
+        <div>
+            <a href="/tickets" class="btn btn-gold">🎫 All Sold Tickets</a>
+        </div>
+    </div>
 
+    <!-- ================= STATS CARDS ================= -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="icon">🎟️</div>
+                <h1>{{ total_tickets_sold }}</h1>
+                <div class="label">Tickets Sold</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="icon">💰</div>
+                <h1 style="color:#D4AF37 !important;">KES {{ "{:,.2f}".format(total_revenue|float) }}</h1>
+                <div class="label">Total Revenue</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="icon">💵</div>
+                <h1 style="color:#4CAF50 !important;">KES {{ "{:,.2f}".format(total_commission|float) }}</h1>
+                <div class="label">Commission Earned</div>
+            </div>
+        </div>
+    </div>
 
+    <hr>
 
+    <!-- ================= ASSIGNED SHOWS ================= -->
+    <h2 style="font-family:'Playfair Display',serif; font-size:28px; color:#FFFFFF;">
+        🎭 <span style="color:#D4AF37;">Your Assigned Shows</span>
+    </h2>
+    <p style="color:#D4C8A8; margin-bottom:24px;">These are the shows you're authorized to sell tickets for.</p>
 
-<div class="container mt-4">
+    <div class="row g-4 mb-5">
+        {% if shows %}
+            {% for show in shows %}
+            <div class="col-md-4">
+                <div class="card h-100">
+                    {% if show.image %}
+                    <img src="{{ url_for('static', filename='images/' + show.image) }}" class="card-img-top" style="height:200px;object-fit:cover;">
+                    {% else %}
+                    <img src="https://via.placeholder.com/400x200/1A1A1A/D4AF37?text=SAMS+EVENT" class="card-img-top" style="height:200px;object-fit:cover;">
+                    {% endif %}
 
+                    <div class="card-body">
+                        <h4 style="color:#D4AF37;">🎭 {{ show.show_name }}</h4>
+                        <p style="color:#D4C8A8;">📅 {{ show.show_date }}</p>
+                        <p style="color:#D4C8A8;">⏰ {{ show.show_time.strftime('%I:%M %p') }}</p>
 
+                        <div class="row text-center mb-3">
+                            <div class="col">
+                                <div class="border rounded p-2" style="border-color:rgba(201,168,76,0.2) !important;">
+                                    <small style="color:#D4C8A8;">🏛 Balcony</small>
+                                    <br>
+                                    <strong style="color:#D4AF37;">KES {{ show.balcony_price }}</strong>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="border rounded p-2" style="border-color:rgba(201,168,76,0.2) !important;">
+                                    <small style="color:#D4C8A8;">💺 Ordinary</small>
+                                    <br>
+                                    <strong style="color:#D4AF37;">KES {{ show.ordinary_price }}</strong>
+                                </div>
+                            </div>
+                        </div>
 
+                        {% if show.status == "Active" %}
+                        <span class="badge bg-success">● Active Show</span>
+                        {% else %}
+                        <span class="badge bg-danger">{{ show.status }}</span>
+                        {% endif %}
 
+                        <br><br>
+                        <a href="/book/{{ show.id }}" class="btn btn-gold w-100">🎫 Select Seats & Sell Ticket</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+        <div class="col-12">
+            <div class="alert text-center py-4" style="background:rgba(201,168,76,0.05); border:1px solid rgba(201,168,76,0.1);">
+                <h4 style="color:#D4AF37;">No Shows Assigned</h4>
+                <p style="color:#D4C8A8;">You haven't been assigned to any shows yet. Contact the manager.</p>
+            </div>
+        </div>
+        {% endif %}
+    </div>
 
+    <hr>
 
+    <!-- ================= CUSTOMERS LIST ================= -->
+    <h2 style="font-family:'Playfair Display',serif; font-size:28px; color:#FFFFFF;">
+        👥 <span style="color:#D4AF37;">Your Customers</span>
+    </h2>
+    <p style="color:#D4C8A8; margin-bottom:24px;">Spectators who have bought tickets from you.</p>
 
-<div class="d-flex justify-content-between align-items-center mb-4">
+    {% if customers %}
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Customer Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Tickets</th>
+                    <th>Total Spent</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for customer_key, customer in customers.items() %}
+                <tr>
+                    <td style="color:#D4AF37;">{{ loop.index }}</td>
+                    <td>
+                        <strong style="color:#FFFFFF;">{{ customer.name }}</strong>
+                    </td>
+                    <td style="color:#D4C8A8;">{{ customer.email or 'N/A' }}</td>
+                    <td style="color:#D4C8A8;">{{ customer.phone or 'N/A' }}</td>
+                    <td>
+                        <span class="badge" style="background:rgba(201,168,76,0.15); color:#D4AF37; padding:4px 12px;">
+                            {{ customer.ticket_count }} tickets
+                        </span>
+                    </td>
+                    <td style="color:#D4AF37; font-weight:600;">KES {{ "{:,.2f}".format(customer.total_spent|float) }}</td>
+                    <td>
+                        <button class="btn btn-gold btn-sm" onclick="toggleCustomerTickets('{{ customer_key|replace(' ', '_') }}')">
+                            📋 View Tickets
+                        </button>
+                    </td>
+                </tr>
+                <!-- Hidden row for tickets -->
+                <tr id="tickets_{{ customer_key|replace(' ', '_') }}" style="display:none; background:rgba(26,26,26,0.3);">
+                    <td colspan="7" style="padding:0;">
+                        <div class="p-3" style="background:rgba(0,0,0,0.2); border-radius:8px; margin:4px 8px;">
+                            <table class="table table-sm" style="margin:0;">
+                                <thead>
+                                    <tr>
+                                        <th style="color:#D4AF37; font-size:12px;">Ticket No</th>
+                                        <th style="color:#D4AF37; font-size:12px;">Show</th>
+                                        <th style="color:#D4AF37; font-size:12px;">Seat</th>
+                                        <th style="color:#D4AF37; font-size:12px;">Price</th>
+                                        <th style="color:#D4AF37; font-size:12px;">Status</th>
+                                        <th style="color:#D4AF37; font-size:12px;">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for ticket in customer.tickets %}
+                                    <tr>
+                                        <td style="color:#FFFFFF; font-size:13px;">{{ ticket.ticket_number }}</td>
+                                        <td style="color:#D4C8A8; font-size:13px;">{{ ticket.show.show_name }}</td>
+                                        <td style="color:#D4C8A8; font-size:13px;">{{ ticket.seat.seat_number }}</td>
+                                        <td style="color:#D4AF37; font-size:13px;">KES {{ ticket.ticket_price }}</td>
+                                        <td>
+                                            {% if ticket.status == "Booked" %}
+                                            <span class="badge bg-success" style="font-size:10px;">Booked</span>
+                                            {% else %}
+                                            <span class="badge bg-danger" style="font-size:10px;">Cancelled</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            <a href="/receipt/{{ ticket.id }}" class="btn btn-sm" style="background:rgba(201,168,76,0.1); color:#D4AF37; border:1px solid rgba(201,168,76,0.2);">
+                                                🖨️ Receipt
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="alert text-center py-5" style="background:rgba(201,168,76,0.05); border:1px solid rgba(201,168,76,0.1);">
+        <h4 style="color:#D4AF37;">No Customers Yet</h4>
+        <p style="color:#D4C8A8;">You haven't sold any tickets yet. Start selling to see your customers here!</p>
+        {% if shows %}
+        <a href="/book/{{ shows[0].id }}" class="btn btn-gold mt-3">🎫 Sell Your First Ticket</a>
+        {% endif %}
+    </div>
+    {% endif %}
 
-
-
-
-
-<div>
-
-<h1 class="text-success fw-bold">
-
-🎟 Salesperson Dashboard
-
-</h1>
-
-
-<h5>
-
-Welcome, {{ name }}
-
-</h5>
-
+    <br>
+    <a href="/logout" class="btn btn-danger">Logout</a>
 
 </div>
 
-
-
-
-
-
-<div>
-
-
-<a href="/tickets" class="btn btn-success">
-
-
-🎫 Sold Tickets
-
-
-</a>
-
-
-</div>
-
-
-
-
-
-</div>
-
-
-
-
-
-
-
-
-
-<hr>
-
-
-
-
-
-
-
-
-
-<h2 class="text-success mb-4">
-
-
-🎭 Available Shows
-
-
-</h2>
-
-
-
-
-
-
-
-
-
-{% if shows %}
-
-
-
-
-
-
-<div class="row g-4">
-
-
-
-
-
-
-
-{% for show in shows %}
-
-
-
-
-
-
-
-<div class="col-md-4">
-
-
-
-
-
-
-<div class="card shadow h-100">
-
-
-
-
-
-
-
-
-<!-- EVENT IMAGE -->
-
-
-
-{% if show.image %}
-
-
-
-
-
-<img 
-
-
-src="{{ url_for('static', filename='images/' + show.image) }}"
-
-
-class="card-img-top"
-
-
-style="height:220px;object-fit:cover;">
-
-
-
-
-
-
-{% else %}
-
-
-
-
-
-<img
-
-
-src="https://via.placeholder.com/400x220?text=SAMS+EVENT"
-
-
-class="card-img-top"
-
-
-style="height:220px;object-fit:cover;">
-
-
-
-
-
-
-{% endif %}
-
-
-
-
-
-
-
-
-
-<div class="card-body">
-
-
-
-
-
-
-<h4 class="text-success">
-
-
-🎭 {{ show.show_name }}
-
-
-</h4>
-
-
-
-
-
-
-
-<p class="text-muted">
-
-
-{{ show.description or "No description available." }}
-
-
-</p>
-
-
-
-
-
-
-
-
-<hr>
-
-
-
-
-
-
-
-
-<p>
-
-
-📅
-
-<strong>Date:</strong>
-
-
-{{ show.show_date }}
-
-
-</p>
-
-
-
-
-
-
-
-<p>
-
-
-⏰
-
-<strong>Time:</strong>
-
-
-{{ show.show_time.strftime('%I:%M %p') }}
-
-
-</p>
-
-
-
-
-
-
-
-
-
-<div class="row text-center mb-3">
-
-
-
-
-
-<div class="col">
-
-
-<div class="border rounded p-2">
-
-
-<small>
-
-🏛 Balcony
-
-</small>
-
-
-<br>
-
-
-<strong>
-
-KES {{ show.balcony_price }}
-
-</strong>
-
-
-</div>
-
-
-</div>
-
-
-
-
-
-
-
-
-
-<div class="col">
-
-
-<div class="border rounded p-2">
-
-
-<small>
-
-💺 Ordinary
-
-</small>
-
-
-<br>
-
-
-<strong>
-
-KES {{ show.ordinary_price }}
-
-</strong>
-
-
-</div>
-
-
-</div>
-
-
-
-
-
-</div>
-
-
-
-
-
-
-
-
-
-<div class="alert alert-light text-center">
-
-
-
-🎟 Total Seats:
-
-<strong>
-
-{{ show.balcony_seats + show.ordinary_seats }}
-
-</strong>
-
-
-
-<br>
-
-
-⭐ VIP Reserved:
-
-<strong>
-
-{{ show.complimentary_seats or 0 }}
-
-</strong>
-
-
-
-</div>
-
-
-
-
-
-
-
-
-
-{% if show.status == "Active" %}
-
-
-
-<span class="badge bg-success">
-
-
-● Active Show
-
-
-</span>
-
-
-
-
-
-{% else %}
-
-
-
-
-
-<span class="badge bg-danger">
-
-
-{{ show.status }}
-
-
-</span>
-
-
-
-
-
-{% endif %}
-
-
-
-
-
-
-
-
-
-<br><br>
-
-
-
-
-
-
-
-
-<a href="/book/{{ show.id }}"
-
-
-class="btn btn-primary w-100">
-
-
-🎫 Select Seats & Sell Ticket
-
-
-</a>
-
-
-
-
-
-
-
-
-</div>
-
-
-
-
-
-
-
-
-</div>
-
-
-
-
-
-
-
-
-</div>
-
-
-
-
-
-
-
-
-
-{% endfor %}
-
-
-
-
-
-
-
-
-</div>
-
-
-
-
-
-
-
-
-
-{% else %}
-
-
-
-
-
-
-
-<div class="alert alert-warning text-center">
-
-
-<h4>
-
-
-No Shows Available
-
-
-</h4>
-
-
-<p>
-
-
-Waiting for manager to create events.
-
-
-</p>
-
-
-</div>
-
-
-
-
-
-
-
-{% endif %}
-
-
-
-
-
-
-
-
-
-<br>
-
-
-
-
-
-
-
-<a href="/logout" class="btn btn-danger">
-
-
-Logout
-
-
-</a>
-
-
-
-
-
-
-</div>
-
-
-
-
-
-
-
-
+<script>
+function toggleCustomerTickets(customerId) {
+    var row = document.getElementById('tickets_' + customerId);
+    if (row.style.display === 'none') {
+        row.style.display = 'table-row';
+    } else {
+        row.style.display = 'none';
+    }
+}
+</script>
+
+<style>
+.table tbody tr {
+    background: rgba(26, 26, 26, 0.3);
+    transition: all 0.3s;
+}
+
+.table tbody tr:hover {
+    background: rgba(201, 168, 76, 0.05);
+}
+
+.btn-gold {
+    background: linear-gradient(135deg, #C9A84C 0%, #D4AF37 50%, #B8962E 100%) !important;
+    color: #0A0A0A !important;
+    font-weight: 700;
+    border: none;
+}
+
+.btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(201, 168, 76, 0.3);
+    color: #0A0A0A !important;
+}
+
+.btn-gold.btn-sm {
+    padding: 4px 12px;
+    font-size: 12px;
+}
+</style>
 
 {% endblock %}

@@ -7,448 +7,231 @@ SAMS | Students Auditorium Management System
 {% block content %}
 
 <!-- ================= HERO ================= -->
-
-<section class="hero">
-
-    <div class="hero-content">
-
-        <h1>
+<section class="hero" style="min-height:80vh; display:flex; align-items:center; justify-content:center; text-align:center; position:relative; background: linear-gradient(180deg, rgba(10,10,10,0.3) 0%, rgba(10,10,10,0.9) 100%), url('https://images.unsplash.com/photo-1503095396549-807759245b35') center/cover; padding:60px 20px;">
+    <div class="hero-content" style="max-width:800px; animation:fadeInUp 1s ease;">
+        <h1 style="font-family:'Playfair Display',serif; font-size:68px; font-weight:900; line-height:1.1; color:#FFFFFF;">
             Experience
-            <span>Unforgettable</span>
+            <span style="background:linear-gradient(135deg, #C9A84C, #D4AF37); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">Unforgettable</span>
             Events
         </h1>
-
-        <p>
+        <p style="font-size:18px; color:#D4C8A8; line-height:1.8; max-width:600px; margin:20px auto 32px;">
             Discover amazing performances, concerts, movie nights and cultural
             experiences at the Students Auditorium.
         </p>
-
-        <a href="#shows" class="btn btn-success btn-lg px-5 py-3 rounded-pill">
+        <a href="#shows" class="btn btn-gold btn-lg px-5 py-3" style="font-size:16px;">
             🎭 Explore Shows
         </a>
-
     </div>
-
 </section>
 
 <!-- ================= FEATURES ================= -->
-
 <section class="container py-5">
-
     <div class="row g-4">
-
         <div class="col-md-4">
-
-            <div class="card shadow border-0 text-center h-100">
-
-                <div class="card-body">
-
-                    <h1>🎭</h1>
-
-                    <h4 class="mt-3">
-                        Live Events
-                    </h4>
-
-                    <p class="text-muted">
-                        Concerts, movies, conferences and cultural performances.
-                    </p>
-
+            <div class="card text-center h-100">
+                <div class="card-body py-4">
+                    <div style="font-size:48px; margin-bottom:16px;">🎭</div>
+                    <h4 style="color:#FFFFFF;">Live Events</h4>
+                    <p style="color:#D4C8A8;">Concerts, movies, conferences and cultural performances.</p>
                 </div>
-
             </div>
-
         </div>
-
         <div class="col-md-4">
-
-            <div class="card shadow border-0 text-center h-100">
-
-                <div class="card-body">
-
-                    <h1>🎟️</h1>
-
-                    <h4 class="mt-3">
-                        Easy Booking
-                    </h4>
-
-                    <p class="text-muted">
-                        Reserve your favourite seats in just a few clicks.
-                    </p>
-
+            <div class="card text-center h-100">
+                <div class="card-body py-4">
+                    <div style="font-size:48px; margin-bottom:16px;">🎟️</div>
+                    <h4 style="color:#FFFFFF;">Easy Booking</h4>
+                    <p style="color:#D4C8A8;">Reserve your favourite seats in just a few clicks.</p>
                 </div>
-
             </div>
-
         </div>
-
         <div class="col-md-4">
-
-            <div class="card shadow border-0 text-center h-100">
-
-                <div class="card-body">
-
-                    <h1>📊</h1>
-
-                    <h4 class="mt-3">
-                        Smart Management
-                    </h4>
-
-                    <p class="text-muted">
-                        Digital ticketing, reporting and auditorium management.
-                    </p>
-
+            <div class="card text-center h-100">
+                <div class="card-body py-4">
+                    <div style="font-size:48px; margin-bottom:16px;">📊</div>
+                    <h4 style="color:#FFFFFF;">Smart Management</h4>
+                    <p style="color:#D4C8A8;">Digital ticketing, reporting and auditorium management.</p>
                 </div>
-
             </div>
-
         </div>
-
     </div>
-
 </section>
 
 <!-- ================= SHOWS ================= -->
-
 <section id="shows" class="container py-5">
-
-    <h2 class="text-center text-success fw-bold mb-3">
-
-        🎭 Upcoming Shows
-
-    </h2>
-
-    <p class="text-center text-muted mb-5">
-
-        Find your next unforgettable experience.
-
-    </p>
+    <div class="text-center mb-5">
+        <h2 class="section-title">🎭 <span class="gold">Upcoming Shows</span></h2>
+        <p class="section-subtitle">Find your next unforgettable experience.</p>
+        <div class="gold-divider"></div>
+    </div>
 
     <!-- SEARCH -->
-
     <div class="row justify-content-center mb-5">
-
         <div class="col-lg-6">
-
             <div class="input-group shadow">
-
-                <span class="input-group-text bg-success text-white">
-
+                <span class="input-group-text" style="background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.2); color:#D4AF37;">
                     🔍
-
                 </span>
-
-                <input
-                    type="text"
-                    id="showSearch"
-                    class="form-control form-control-lg"
-                    placeholder="Search shows by name...">
-
+                <input type="text" id="showSearch" class="form-control form-control-lg" placeholder="Search shows by name...">
             </div>
-
         </div>
-
     </div>
 
     <div class="row g-4">
-
         {% if shows %}
-
             {% for show in shows %}
-
             <div class="col-lg-4 col-md-6 show-card">
-
-                <div class="card shadow-lg border-0 h-100">
-
+                <div class="card h-100">
                     {% if show.image %}
-
-                    <img
-                        src="{{ url_for('static', filename='images/' + show.image) }}"
-                        class="card-img-top"
-                        style="height:240px;object-fit:cover;">
-
+                    <img src="{{ url_for('static', filename='images/' + show.image) }}" class="card-img-top" style="height:240px;object-fit:cover;">
                     {% else %}
-
-                    <img
-                        src="https://via.placeholder.com/600x350?text=SAMS+EVENT"
-                        class="card-img-top"
-                        style="height:240px;object-fit:cover;">
-
+                    <img src="https://via.placeholder.com/600x350/1A1A1A/D4AF37?text=SAMS+EVENT" class="card-img-top" style="height:240px;object-fit:cover;">
                     {% endif %}
 
                     <div class="card-body">
-
-                        <h4 class="text-success fw-bold show-title">
-
-                            🎭 {{ show.show_name }}
-
-                        </h4>
-
-                        <p class="text-muted">
-
-                            {{ show.description or "Experience an unforgettable event at the Students Auditorium." }}
-
-                        </p>
+                        <h4 style="color:#D4AF37;">🎭 {{ show.show_name }}</h4>
+                        <p style="color:#D4C8A8;">{{ show.description or "Experience an unforgettable event at the Students Auditorium." }}</p>
 
                         <hr>
 
                         <div class="d-flex justify-content-between mb-2">
-
-                            <span>📅 Date</span>
-
-                            <strong>{{ show.show_date }}</strong>
-
+                            <span style="color:#D4C8A8;">📅 Date</span>
+                            <strong style="color:#FFFFFF;">{{ show.show_date }}</strong>
                         </div>
-
                         <div class="d-flex justify-content-between mb-3">
-
-                            <span>⏰ Time</span>
-
-                            <strong>{{ show.show_time.strftime('%I:%M %p') }}</strong>
-
+                            <span style="color:#D4C8A8;">⏰ Time</span>
+                            <strong style="color:#FFFFFF;">{{ show.show_time.strftime('%I:%M %p') }}</strong>
                         </div>
 
                         <div class="row text-center">
-
                             <div class="col-6">
-
-                                <div class="border rounded p-2">
-
-                                    <small class="text-muted">
-
-                                        Balcony
-
-                                    </small>
-
-                                    <h5 class="text-success">
-
-                                        KES {{ show.balcony_price }}
-
-                                    </h5>
-
+                                <div class="border rounded p-2" style="border-color:rgba(201,168,76,0.2) !important;">
+                                    <small style="color:#D4C8A8;">🏛️ Balcony</small>
+                                    <br>
+                                    <strong style="color:#D4AF37;">KES {{ show.balcony_price }}</strong>
                                 </div>
-
                             </div>
-
                             <div class="col-6">
-
-                                <div class="border rounded p-2">
-
-                                    <small class="text-muted">
-
-                                        Ordinary
-
-                                    </small>
-
-                                    <h5 class="text-primary">
-
-                                        KES {{ show.ordinary_price }}
-
-                                    </h5>
-
+                                <div class="border rounded p-2" style="border-color:rgba(201,168,76,0.2) !important;">
+                                    <small style="color:#D4C8A8;">💺 Ordinary</small>
+                                    <br>
+                                    <strong style="color:#D4AF37;">KES {{ show.ordinary_price }}</strong>
                                 </div>
-
                             </div>
-
                         </div>
 
                         <div class="row text-center mt-4">
-
                             <div class="col">
-
-                                <h5 class="text-warning">
-
-                                    {{ show.balcony_seats + show.ordinary_seats }}
-
-                                </h5>
-
-                                <small>Total Seats</small>
-
+                                <h5 style="color:#D4AF37;">{{ show.balcony_seats + show.ordinary_seats }}</h5>
+                                <small style="color:#D4C8A8;">Total Seats</small>
                             </div>
-
                             <div class="col">
-
-                                <h5 class="text-success">
-
-                                    {{ show.complimentary_seats or 0 }}
-
-                                </h5>
-
-                                <small>VIP</small>
-
+                                <h5 style="color:#D4AF37;">{{ show.complimentary_seats or 0 }}</h5>
+                                <small style="color:#D4C8A8;">VIP</small>
                             </div>
-
                         </div>
 
                         {% if show.status == "Active" %}
-
-                        <div class="alert alert-success mt-4 text-center py-2">
-
+                        <div class="alert alert-success mt-4 text-center py-2" style="background:rgba(76,175,80,0.15) !important; border:1px solid rgba(76,175,80,0.3) !important; color:#4CAF50 !important;">
                             🟢 Tickets Available
-
                         </div>
-
                         {% else %}
-
-                        <div class="alert alert-danger mt-4 text-center py-2">
-
+                        <div class="alert alert-danger mt-4 text-center py-2" style="background:rgba(204,0,0,0.15) !important; border:1px solid rgba(204,0,0,0.3) !important; color:#FF4444 !important;">
                             🔴 {{ show.status }}
-
                         </div>
-
                         {% endif %}
-
                     </div>
 
-                    <div class="card-footer bg-white border-0">
-
-                        <a href="/login" class="btn btn-success w-100">
-
-                            🎟 Book Ticket
-
+                    <div class="card-footer bg-transparent border-0">
+                        {% if session.get("user_id") and session.get("role") == "Customer" %}
+                        <a href="{{ url_for('main.customer_book_show', show_id=show.id) }}" class="btn btn-gold w-100">
+                            🤖 Book with AI
                         </a>
-
+                        {% elif session.get("user_id") %}
+                        <a href="/login" class="btn btn-gold w-100">
+                            🎟️ Book Ticket
+                        </a>
+                        {% else %}
+                        <a href="/login" class="btn btn-gold w-100">
+                            🎟️ Login to Book
+                        </a>
+                        {% endif %}
                     </div>
-
                 </div>
-
             </div>
-
             {% endfor %}
-
         {% else %}
-
         <div class="col-12">
-
-            <div class="alert alert-warning text-center">
-
-                <h4>
-
-                    No Upcoming Shows
-
-                </h4>
-
-                <p>
-
-                    Check back soon for exciting new events.
-
-                </p>
-
+            <div class="alert text-center py-5" style="background:rgba(201,168,76,0.05); border:1px solid rgba(201,168,76,0.1);">
+                <h4 style="color:#D4AF37;">No Upcoming Shows</h4>
+                <p style="color:#D4C8A8;">Check back soon for exciting new events.</p>
             </div>
-
         </div>
-
         {% endif %}
-
     </div>
-
 </section>
 
 <!-- ================= ABOUT ================= -->
-
 <section id="about" class="container py-5">
-
-    <div class="card shadow-lg border-0">
-
+    <div class="card">
         <div class="card-body p-5">
-
-            <h2 class="text-success fw-bold mb-4">
-
-                About SAMS
-
-            </h2>
-
-            <p class="lead">
-
-                The <strong>Students Auditorium Management System (SAMS)</strong>
+            <h2 class="section-title">About <span class="gold">SAMS</span></h2>
+            <div class="gold-divider" style="margin-left:0;"></div>
+            <p style="font-size:18px; color:#D4C8A8; line-height:1.8;">
+                The <strong style="color:#D4AF37;">Students Auditorium Management System (SAMS)</strong>
                 is a modern digital platform developed to simplify auditorium
                 operations and eliminate manual management.
-
             </p>
 
             <hr>
 
             <div class="row mt-4">
-
                 <div class="col-md-6">
-
                     <ul class="list-group list-group-flush">
-
-                        <li class="list-group-item">
+                        <li class="list-group-item" style="background:transparent !important; border-color:rgba(201,168,76,0.1) !important; color:#D4C8A8 !important;">
                             🎭 Create and manage shows
                         </li>
-
-                        <li class="list-group-item">
+                        <li class="list-group-item" style="background:transparent !important; border-color:rgba(201,168,76,0.1) !important; color:#D4C8A8 !important;">
                             🖼 Upload event posters
                         </li>
-
-                        <li class="list-group-item">
+                        <li class="list-group-item" style="background:transparent !important; border-color:rgba(201,168,76,0.1) !important; color:#D4C8A8 !important;">
                             💺 Manage auditorium seating
                         </li>
-
                     </ul>
-
                 </div>
-
                 <div class="col-md-6">
-
                     <ul class="list-group list-group-flush">
-
-                        <li class="list-group-item">
+                        <li class="list-group-item" style="background:transparent !important; border-color:rgba(201,168,76,0.1) !important; color:#D4C8A8 !important;">
                             🎟 Sell and manage tickets
                         </li>
-
-                        <li class="list-group-item">
+                        <li class="list-group-item" style="background:transparent !important; border-color:rgba(201,168,76,0.1) !important; color:#D4C8A8 !important;">
                             📊 Generate financial reports
                         </li>
-
-                        <li class="list-group-item">
+                        <li class="list-group-item" style="background:transparent !important; border-color:rgba(201,168,76,0.1) !important; color:#D4C8A8 !important;">
                             💰 Monitor expenses and revenue
                         </li>
-
                     </ul>
-
                 </div>
-
             </div>
-
         </div>
-
     </div>
-
 </section>
 
-<!-- ================= SEARCH SCRIPT ================= -->
-
 <script>
-
-const search = document.getElementById("showSearch");
-
-if(search){
-
-    search.addEventListener("keyup", function(){
-
-        let value = this.value.toLowerCase();
-
-        document.querySelectorAll(".show-card").forEach(card=>{
-
-            let title = card.querySelector(".show-title").innerText.toLowerCase();
-
-            if(title.includes(value)){
-
-                card.style.display="block";
-
-            }else{
-
-                card.style.display="none";
-
-            }
-
+    const search = document.getElementById("showSearch");
+    if (search) {
+        search.addEventListener("keyup", function() {
+            let value = this.value.toLowerCase();
+            document.querySelectorAll(".show-card").forEach(card => {
+                let title = card.querySelector("h4")?.innerText.toLowerCase() || "";
+                if (title.includes(value)) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+            });
         });
-
-    });
-
-}
-
+    }
 </script>
 
 {% endblock %}

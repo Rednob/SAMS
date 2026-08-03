@@ -1,556 +1,1358 @@
 /* =====================================
-   SAMS GLOBAL DESIGN SYSTEM
-   Students Auditorium Management System
+   SAMS - CENTURY CINEMAX STYLE
+   Premium Cinema Theme with Watermarks
 ===================================== */
-
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
-
-
-html{
-    scroll-behavior:smooth;
-}
-
-
-
-body{
-
-    font-family:'Inter',sans-serif;
-
-    background:#0f1117;
-
-    color:#ffffff;
-
-    overflow-x:hidden;
-
-}
-
-
 
 /* =====================================
- NAVBAR
+   IMPORTS & ROOT VARIABLES
 ===================================== */
 
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap');
 
-.navbar{
-
-    background:
-    linear-gradient(
-        90deg,
-        #090909,
-        #1a1a1a
-    )!important;
-
-
-    padding:18px 0;
-
-    box-shadow:
-    0 5px 25px rgba(0,0,0,.5);
-
+:root {
+    /* Primary Colors - Deep Dark Cinema */
+    --bg-primary: #0A0A0A;
+    --bg-secondary: #141414;
+    --bg-card: #1A1A1A;
+    --bg-card-hover: #222222;
+    --bg-input: #1A1A1A;
+    
+    /* Gold Accents - Century Cinemax Style */
+    --gold: #C9A84C;
+    --gold-light: #D4AF37;
+    --gold-dark: #B8962E;
+    --gold-glow: rgba(201, 168, 76, 0.15);
+    
+    /* Secondary Accents */
+    --red-accent: #8B0000;
+    --red-light: #CC0000;
+    --maroon: #4A0E0E;
+    
+    /* Text Colors - ALL VISIBLE */
+    --text-primary: #FFFFFF;
+    --text-secondary: #F0E6D3;
+    --text-muted: #D4C8A8;
+    --text-gold: #D4AF37;
+    
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, #C9A84C 0%, #D4AF37 50%, #B8962E 100%);
+    --gradient-dark: linear-gradient(180deg, #0A0A0A 0%, #1A1A1A 100%);
+    --gradient-card: linear-gradient(135deg, #1A1A1A 0%, #222222 100%);
+    
+    /* Shadows */
+    --shadow-gold: 0 0 30px rgba(201, 168, 76, 0.15);
+    --shadow-dark: 0 8px 32px rgba(0, 0, 0, 0.8);
+    --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.6);
+    
+    /* Borders */
+    --border-gold: 1px solid rgba(201, 168, 76, 0.3);
+    --border-gold-light: 1px solid rgba(201, 168, 76, 0.15);
+    --border-dark: 1px solid rgba(255, 255, 255, 0.08);
+    
+    /* Radius */
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+    
+    /* Transitions */
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
-
-
-
-.navbar-brand{
-
-    font-family:'Poppins';
-
-    font-size:34px;
-
-    font-weight:800;
-
-}
-
-
-
-.navbar-brand span{
-
-    color:#d4af37;
-
-}
-
-
-
-.nav-link{
-
-    color:#ddd!important;
-
-    font-weight:600;
-
-    margin:0 10px;
-
-}
-
-
-
-.nav-link:hover{
-
-    color:#d4af37!important;
-
-}
-
-
 
 /* =====================================
- BUTTONS
+   RESET & BASE
 ===================================== */
 
-
-.btn-success,
-.primary-btn{
-
-    background:#d4af37!important;
-
-    border:none!important;
-
-    color:#000!important;
-
-    font-weight:700;
-
-    border-radius:30px;
-
-    padding:12px 28px;
-
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-
-
-.btn-success:hover,
-.primary-btn:hover{
-
-    background:white!important;
-
-    transform:translateY(-3px);
-
+html {
+    scroll-behavior: smooth;
 }
 
-
-
-.btn-danger{
-
-    border-radius:30px;
-
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
 }
-
-
 
 /* =====================================
- HERO
+   WATERMARK BACKGROUND FOR DASHBOARDS
 ===================================== */
 
-
-.hero{
-
-    min-height:85vh;
-
-
-    background:
-
-    linear-gradient(
-    rgba(0,0,0,.65),
-    rgba(0,0,0,.9)
-    ),
-
-    url("https://images.unsplash.com/photo-1503095396549-807759245b35");
-
-
-    background-size:cover;
-
-    background-position:center;
-
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    text-align:center;
-
+body.dashboard-page {
+    position: relative;
 }
 
-
-
-.hero-content{
-
-    max-width:700px;
-
+body.dashboard-page::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect fill='%230A0A0A' width='800' height='600'/%3E%3Cg opacity='0.04'%3E%3Crect x='200' y='150' width='400' height='300' rx='10' fill='none' stroke='%23C9A84C' stroke-width='2'/%3E%3Crect x='250' y='200' width='300' height='200' rx='5' fill='none' stroke='%23C9A84C' stroke-width='1'/%3E%3Ccircle cx='400' cy='300' r='80' fill='none' stroke='%23C9A84C' stroke-width='1'/%3E%3Cpath d='M100 450 L700 450' stroke='%23C9A84C' stroke-width='1' opacity='0.5'/%3E%3Ctext x='250' y='380' font-family='serif' font-size='80' fill='%23C9A84C' opacity='0.3'%3E🎭%3C/text%3E%3Ctext x='280' y='130' font-family='serif' font-size='20' fill='%23C9A84C' opacity='0.4'%3EAUDITORIUM%3C/text%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 800px 600px;
+    pointer-events: none;
+    z-index: 0;
 }
 
-
-
-.hero h1{
-
-    font-family:'Poppins';
-
-    font-size:75px;
-
-    font-weight:800;
-
+/* Individual Dashboard Watermarks */
+.dashboard-manager::before {
+    background-image: 
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect fill='%230A0A0A' width='800' height='600'/%3E%3Cg opacity='0.05'%3E%3Ctext x='100' y='300' font-family='serif' font-size='120' fill='%23C9A84C' opacity='0.2'%3E🎭%3C/text%3E%3Ctext x='500' y='450' font-family='serif' font-size='40' fill='%23C9A84C' opacity='0.25'%3EMANAGER%3C/text%3E%3Crect x='50' y='50' width='700' height='500' rx='20' fill='none' stroke='%23C9A84C' stroke-width='2' opacity='0.3'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
 }
 
-
-
-.hero h1 span{
-
-    color:#d4af37;
-
+.dashboard-salesperson::before {
+    background-image: 
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect fill='%230A0A0A' width='800' height='600'/%3E%3Cg opacity='0.05'%3E%3Ctext x='150' y='300' font-family='serif' font-size='120' fill='%23C9A84C' opacity='0.2'%3E🎟️%3C/text%3E%3Ctext x='480' y='450' font-family='serif' font-size='40' fill='%23C9A84C' opacity='0.25'%3ESALES%3C/text%3E%3Crect x='50' y='50' width='700' height='500' rx='20' fill='none' stroke='%23C9A84C' stroke-width='2' opacity='0.3'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
 }
 
-
-
-.hero p{
-
-    font-size:22px;
-
-    color:#ddd;
-
-    line-height:1.7;
-
-    margin:25px 0;
-
+.dashboard-accounts::before {
+    background-image: 
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect fill='%230A0A0A' width='800' height='600'/%3E%3Cg opacity='0.05'%3E%3Ctext x='150' y='300' font-family='serif' font-size='120' fill='%23C9A84C' opacity='0.2'%3E💰%3C/text%3E%3Ctext x='450' y='450' font-family='serif' font-size='40' fill='%23C9A84C' opacity='0.25'%3EACCOUNTS%3C/text%3E%3Crect x='50' y='50' width='700' height='500' rx='20' fill='none' stroke='%23C9A84C' stroke-width='2' opacity='0.3'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
 }
 
+.dashboard-customer::before {
+    background-image: 
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect fill='%230A0A0A' width='800' height='600'/%3E%3Cg opacity='0.05'%3E%3Ctext x='150' y='300' font-family='serif' font-size='120' fill='%23C9A84C' opacity='0.2'%3E🎬%3C/text%3E%3Ctext x='450' y='450' font-family='serif' font-size='40' fill='%23C9A84C' opacity='0.25'%3ECUSTOMER%3C/text%3E%3Crect x='50' y='50' width='700' height='500' rx='20' fill='none' stroke='%23C9A84C' stroke-width='2' opacity='0.3'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
 
-
+/* Background effect for all pages */
+body::after {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at center, rgba(201, 168, 76, 0.02) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: -1;
+    transform: translateX(-50%);
+}
 
 /* =====================================
- GENERAL CARDS
+   SCROLLBAR - Cinema Style
 ===================================== */
 
-
-.card{
-
-
-    background:
-    linear-gradient(
-        145deg,
-        #181b23,
-        #111318
-    )!important;
-
-
-    color:white!important;
-
-
-    border:none!important;
-
-
-    border-radius:20px!important;
-
-
-    box-shadow:
-    0 15px 35px rgba(0,0,0,.4);
-
-
-    transition:.3s;
-
-
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
 }
 
-
-
-.card:hover{
-
-
-    transform:translateY(-8px);
-
-
-    box-shadow:
-    0 20px 40px rgba(212,175,55,.2);
-
-
+::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
 }
 
-
-
-
-.card-header{
-
-
-    background:#d4af37!important;
-
-    color:#000!important;
-
-    font-weight:700;
-
-
+::-webkit-scrollbar-thumb {
+    background: var(--gradient-gold);
+    border-radius: 10px;
 }
 
-
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gold-light);
+}
 
 /* =====================================
- SHOW CARDS
+   NAVBAR - Cinema Style
 ===================================== */
 
-
-.card img{
-
-
-    border-radius:20px 20px 0 0;
-
-
+.navbar {
+    background: rgba(10, 10, 10, 0.95) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: var(--border-gold);
+    padding: 14px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: var(--transition);
 }
 
-
-
-.card-title{
-
-
-    color:#d4af37!important;
-
-    font-family:'Poppins';
-
+.navbar:hover {
+    background: rgba(10, 10, 10, 0.98) !important;
 }
 
+.navbar-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: var(--text-primary) !important;
+}
 
+.navbar-brand .gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 900;
+}
 
+.navbar-brand .dot {
+    color: var(--gold);
+    -webkit-text-fill-color: var(--gold);
+}
 
+.nav-link {
+    color: var(--text-secondary) !important;
+    font-weight: 500;
+    padding: 8px 20px !important;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+    position: relative;
+    font-size: 14px;
+    letter-spacing: 0.3px;
+}
+
+.nav-link:hover {
+    color: var(--gold-light) !important;
+    background: rgba(201, 168, 76, 0.05);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--gradient-gold);
+    transition: var(--transition);
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+.nav-link:hover::after {
+    width: 40%;
+}
+
+/* User Badge - Cinema Style */
+.user-box {
+    background: rgba(201, 168, 76, 0.08);
+    border: var(--border-gold-light);
+    border-radius: var(--radius-md);
+    padding: 6px 16px;
+    margin-right: 12px;
+}
+
+.user-box strong {
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.user-box span {
+    font-size: 11px;
+    color: var(--gold-light);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
 
 /* =====================================
- DASHBOARD STAT CARDS
+   BUTTONS - Cinema Gold Style
 ===================================== */
 
-
-.card h2{
-
-
-    color:#d4af37;
-
-
-    font-weight:800;
-
-
+.btn {
+    font-weight: 600;
+    padding: 10px 28px;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+    border: none;
+    position: relative;
+    overflow: hidden;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 13px;
+    color: #0A0A0A !important;
 }
 
-
-
-.card h5,
-.card h6{
-
-
-    color:#ddd;
-
-
+.btn-gold {
+    background: var(--gradient-gold) !important;
+    color: #0A0A0A !important;
+    box-shadow: 0 4px 20px rgba(201, 168, 76, 0.2);
 }
 
+.btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(201, 168, 76, 0.3);
+    color: #0A0A0A !important;
+}
 
+.btn-outline-gold {
+    border: 2px solid var(--gold) !important;
+    color: var(--gold) !important;
+    background: transparent !important;
+}
+
+.btn-outline-gold:hover {
+    background: var(--gradient-gold) !important;
+    color: #0A0A0A !important;
+    border-color: transparent !important;
+}
+
+.btn-dark {
+    background: var(--bg-card) !important;
+    color: var(--text-primary) !important;
+    border: var(--border-dark) !important;
+}
+
+.btn-dark:hover {
+    background: #2A2A2A !important;
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #8B0000 0%, #CC0000 100%) !important;
+    color: white !important;
+}
+
+.btn-danger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(139, 0, 0, 0.4);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #1a472a 0%, #2d5a3d 100%) !important;
+    color: white !important;
+}
+
+.btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(26, 71, 42, 0.4);
+}
+
+.btn-sm {
+    padding: 6px 16px;
+    font-size: 12px;
+}
+
+.btn-lg {
+    padding: 14px 36px;
+    font-size: 15px;
+}
 
 /* =====================================
- TABLES
+   CARDS - Cinema Premium
 ===================================== */
 
-
-.table{
-
-
-    color:white!important;
-
-
-    background:#181b23;
-
-
+.card {
+    background: var(--gradient-card) !important;
+    border: var(--border-gold-light) !important;
+    border-radius: var(--radius-lg) !important;
+    transition: var(--transition);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    position: relative;
+    z-index: 1;
 }
 
-
-
-.table thead{
-
-
-    background:#d4af37!important;
-
-    color:black!important;
-
-
+.card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(201, 168, 76, 0.3) !important;
+    box-shadow: var(--shadow-gold);
 }
 
-
-
-.table tbody tr{
-
-
-    border-color:#333;
-
-
+.card-header {
+    background: rgba(201, 168, 76, 0.08) !important;
+    border-bottom: var(--border-gold-light) !important;
+    padding: 16px 24px;
+    font-weight: 600;
+    color: var(--gold-light);
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
 }
 
-
-
-.table tbody tr:hover{
-
-
-    background:#222;
-
-
+.card-body {
+    padding: 24px;
+    color: var(--text-secondary);
 }
 
+.card-footer {
+    background: rgba(0, 0, 0, 0.3) !important;
+    border-top: var(--border-dark) !important;
+    padding: 16px 24px;
+}
 
+/* Stat Cards - Cinema Style */
+.stat-card {
+    text-align: center;
+    padding: 28px !important;
+    position: relative;
+    overflow: hidden;
+    background: var(--gradient-card) !important;
+    border: var(--border-gold-light) !important;
+}
 
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--gradient-gold);
+    opacity: 0.02;
+    transform: scale(0);
+    transition: var(--transition-slow);
+}
 
+.stat-card:hover::before {
+    transform: scale(1);
+}
+
+.stat-card .icon {
+    font-size: 36px;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.stat-card h1, .stat-card h2, .stat-card h3 {
+    font-size: 34px;
+    font-weight: 800;
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 4px;
+    font-family: 'Playfair Display', serif;
+}
+
+.stat-card .label {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-card .trend {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-top: 6px;
+}
+
+.stat-card .trend.up {
+    color: #4CAF50;
+    background: rgba(76, 175, 80, 0.15);
+}
+
+.stat-card .trend.down {
+    color: #CC0000;
+    background: rgba(204, 0, 0, 0.15);
+}
 
 /* =====================================
- FORMS
+   HERO - Cinema Marquee
 ===================================== */
 
-
-.form-control,
-.form-select{
-
-
-    background:#111827!important;
-
-    color:white!important;
-
-    border:1px solid #444!important;
-
+.hero {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
 }
 
-
-
-.form-control:focus,
-.form-select:focus{
-
-
-    border-color:#d4af37!important;
-
-
-    box-shadow:
-    0 0 0 .2rem rgba(212,175,55,.25)!important;
-
-
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+        radial-gradient(ellipse at 30% 40%, rgba(201, 168, 76, 0.05) 0%, transparent 50%),
+        radial-gradient(ellipse at 70% 60%, rgba(201, 168, 76, 0.05) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a84c' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.4;
+    z-index: -1;
 }
 
-
-
-.form-label{
-
-
-    color:#ddd;
-
-    font-weight:600;
-
-
+/* Spotlight Beam */
+.hero::after {
+    content: '';
+    position: absolute;
+    top: -10%;
+    left: 50%;
+    width: 60%;
+    height: 60%;
+    background: radial-gradient(ellipse at center, rgba(201, 168, 76, 0.03) 0%, transparent 70%);
+    transform: translateX(-50%);
+    z-index: -1;
 }
 
+.hero-content {
+    max-width: 800px;
+    padding: 40px;
+    animation: fadeInUp 1s ease;
+}
 
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 68px;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    color: var(--text-primary);
+}
 
+.hero h1 .gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
 
+.hero p {
+    font-size: 18px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 0 auto 32px;
+    font-weight: 300;
+}
 
 /* =====================================
- ALERTS
+   SHOW CARDS - Movie Poster Style
 ===================================== */
 
-
-.alert{
-
-
-    border-radius:15px;
-
-
+.show-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
 }
 
+.show-card .card-img-top {
+    height: 260px;
+    object-fit: cover;
+    transition: var(--transition-slow);
+}
 
+.show-card:hover .card-img-top {
+    transform: scale(1.05);
+}
+
+.show-card .card-body {
+    position: relative;
+    z-index: 1;
+    color: var(--text-secondary);
+}
+
+.show-card .card-body h4 {
+    color: var(--text-primary);
+}
+
+/* Cinema Badge */
+.show-card .badge-status {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 2;
+}
+
+.show-card .badge-status.active {
+    background: rgba(201, 168, 76, 0.9);
+    color: #0A0A0A;
+}
+
+.show-card .badge-status.completed {
+    background: rgba(136, 136, 136, 0.9);
+    color: white;
+}
+
+.show-card .badge-status.cancelled {
+    background: rgba(139, 0, 0, 0.9);
+    color: white;
+}
+
+.show-card .price-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(201, 168, 76, 0.1);
+    border: var(--border-gold-light);
+    border-radius: var(--radius-sm);
+    color: var(--gold-light);
+    font-weight: 600;
+    font-size: 14px;
+}
 
 /* =====================================
- FOOTER
+   TABLES - Cinema Style
 ===================================== */
 
-
-footer,
-.sams-footer{
-
-
-    background:#080808!important;
-
-
-    color:#aaa;
-
-
-    padding:30px;
-
-
-    margin-top:80px;
-
-
+.table {
+    color: var(--text-secondary) !important;
+    border-collapse: separate;
+    border-spacing: 0 6px;
 }
 
+.table thead th {
+    background: rgba(201, 168, 76, 0.08) !important;
+    color: var(--gold-light) !important;
+    font-weight: 600;
+    border: none !important;
+    padding: 14px 16px;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 1px;
+    border-bottom: var(--border-gold-light) !important;
+}
 
+.table tbody tr {
+    background: rgba(26, 26, 26, 0.5);
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+}
 
+.table tbody tr:hover {
+    background: rgba(201, 168, 76, 0.05);
+}
 
+.table tbody td {
+    padding: 14px 16px;
+    border: none !important;
+    vertical-align: middle;
+    border-bottom: var(--border-dark) !important;
+    color: var(--text-secondary);
+}
+
+.table tbody td strong {
+    color: var(--text-primary);
+}
 
 /* =====================================
- ANIMATION
+   FORMS - Cinema Style
 ===================================== */
 
-
-.card,
-.hero-content{
-
-
-animation:fade .7s ease;
-
-
+.form-control, .form-select {
+    background: var(--bg-input) !important;
+    border: var(--border-gold-light) !important;
+    color: var(--text-primary) !important;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
 }
 
-
-
-@keyframes fade{
-
-
-from{
-
-opacity:0;
-
-transform:translateY(25px);
-
+.form-control:focus, .form-select:focus {
+    border-color: var(--gold) !important;
+    box-shadow: 0 0 0 4px rgba(201, 168, 76, 0.1) !important;
+    background: #222222 !important;
+    color: var(--text-primary) !important;
 }
 
-
-to{
-
-opacity:1;
-
-transform:translateY(0);
-
+.form-control::placeholder {
+    color: var(--text-muted);
 }
 
-
+.form-label {
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 13px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
-
-
+.form-text {
+    color: var(--text-muted);
+    font-size: 12px;
+}
 
 /* =====================================
- MOBILE
+   ALERTS / FLASH - Cinema Style
 ===================================== */
 
-
-@media(max-width:768px){
-
-
-.hero h1{
-
-
-font-size:42px;
-
-
+.alert {
+    border: none !important;
+    border-radius: var(--radius-md) !important;
+    padding: 16px 24px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--text-primary) !important;
 }
 
-
-
-.hero p{
-
-
-font-size:18px;
-
-
+.alert-success {
+    background: rgba(26, 71, 42, 0.4) !important;
+    color: #4CAF50 !important;
+    border-left: 3px solid #4CAF50 !important;
 }
 
+.alert-danger {
+    background: rgba(139, 0, 0, 0.4) !important;
+    color: #FF4444 !important;
+    border-left: 3px solid #CC0000 !important;
+}
 
+.alert-warning {
+    background: rgba(201, 168, 76, 0.2) !important;
+    color: var(--gold-light) !important;
+    border-left: 3px solid var(--gold) !important;
+}
 
+.alert-info {
+    background: rgba(201, 168, 76, 0.1) !important;
+    color: var(--text-secondary) !important;
+    border-left: 3px solid var(--gold) !important;
+}
+
+/* =====================================
+   PROGRESS BARS - Gold Style
+===================================== */
+
+.progress {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: var(--gradient-gold);
+    border-radius: 10px;
+    transition: width 1s ease;
+}
+
+/* =====================================
+   BADGES - Cinema Style
+===================================== */
+
+.badge {
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-weight: 500;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.badge.bg-success {
+    background: rgba(76, 175, 80, 0.2) !important;
+    color: #4CAF50 !important;
+}
+
+.badge.bg-danger {
+    background: rgba(139, 0, 0, 0.3) !important;
+    color: #FF4444 !important;
+}
+
+.badge.bg-warning {
+    background: rgba(201, 168, 76, 0.2) !important;
+    color: var(--gold-light) !important;
+}
+
+.badge.bg-info {
+    background: rgba(201, 168, 76, 0.1) !important;
+    color: var(--text-secondary) !important;
+}
+
+.badge.bg-secondary {
+    background: rgba(136, 136, 136, 0.2) !important;
+    color: var(--text-secondary) !important;
+}
+
+/* =====================================
+   FOOTER - Cinema Style
+===================================== */
+
+.sams-footer {
+    background: rgba(10, 10, 10, 0.95) !important;
+    border-top: var(--border-gold-light);
+    padding: 40px 0;
+    margin-top: 80px;
+    position: relative;
+    z-index: 1;
+}
+
+.sams-footer h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--text-primary);
+}
+
+.sams-footer h4 .gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.sams-footer p {
+    color: var(--text-muted);
+}
+
+/* =====================================
+   ANIMATIONS
+===================================== */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes goldPulse {
+    0%, 100% {
+        opacity: 0.5;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+.animate-fade-in {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.animate-delay-1 {
+    animation-delay: 0.1s;
+    opacity: 0;
+}
+
+.animate-delay-2 {
+    animation-delay: 0.2s;
+    opacity: 0;
+}
+
+.animate-delay-3 {
+    animation-delay: 0.3s;
+    opacity: 0;
+}
+
+/* =====================================
+   CHAT INTERFACE - Cinema Style
+===================================== */
+
+.chat-container {
+    background: rgba(10, 10, 10, 0.8);
+    border: var(--border-gold-light);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.chat-messages {
+    height: 400px;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.chat-message {
+    margin-bottom: 16px;
+    animation: fadeInUp 0.3s ease;
+}
+
+.chat-message.agent {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.chat-message.agent .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--gradient-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+}
+
+.chat-message.agent .bubble {
+    background: rgba(26, 26, 26, 0.9);
+    border: var(--border-gold-light);
+    padding: 12px 18px;
+    border-radius: var(--radius-md);
+    border-top-left-radius: 4px;
+    max-width: 80%;
+    color: var(--text-secondary);
+}
+
+.chat-message.agent .bubble strong {
+    color: var(--gold-light);
+}
+
+.chat-message.customer {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.chat-message.customer .bubble {
+    background: var(--gradient-gold);
+    padding: 12px 18px;
+    border-radius: var(--radius-md);
+    border-top-right-radius: 4px;
+    max-width: 80%;
+    color: #0A0A0A;
+}
+
+.chat-message.system {
+    text-align: center;
+    padding: 8px;
+}
+
+.chat-message.system .bubble {
+    background: rgba(201, 168, 76, 0.08);
+    padding: 8px 20px;
+    border-radius: 20px;
+    display: inline-block;
+    font-size: 13px;
+    color: var(--text-muted);
+    border: var(--border-gold-light);
+}
+
+/* Typing Indicator - Gold Style */
+.typing-indicator {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 12px 18px;
+}
+
+.typing-indicator span {
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: typingBounce 1.4s infinite ease-in-out;
+}
+
+.typing-indicator span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing-indicator span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes typingBounce {
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.4;
+    }
+    30% {
+        transform: translateY(-8px);
+        opacity: 1;
+    }
+}
+
+/* Chat Options Buttons - Gold Style */
+.chat-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 0;
+}
+
+.chat-options .btn-option {
+    padding: 8px 18px;
+    border-radius: 20px;
+    border: var(--border-gold-light);
+    background: rgba(26, 26, 26, 0.8);
+    color: var(--text-secondary);
+    font-size: 13px;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.chat-options .btn-option:hover {
+    background: rgba(201, 168, 76, 0.1);
+    border-color: var(--gold);
+    color: var(--gold-light);
+}
+
+/* =====================================
+   SEAT MAP - Cinema Style
+===================================== */
+
+.seat-map {
+    display: grid;
+    gap: 8px;
+    padding: 16px;
+}
+
+.seat {
+    width: 48px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    transition: var(--transition);
+    cursor: pointer;
+    border: 2px solid transparent;
+    text-transform: uppercase;
+}
+
+.seat:hover:not(.booked):not(.vip) {
+    transform: scale(1.1);
+    box-shadow: 0 4px 16px rgba(201, 168, 76, 0.2);
+}
+
+.seat.available {
+    background: rgba(76, 175, 80, 0.15);
+    border-color: #4CAF50;
+    color: #4CAF50;
+}
+
+.seat.booked {
+    background: rgba(139, 0, 0, 0.2);
+    border-color: #8B0000;
+    color: #FF4444;
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.seat.vip {
+    background: rgba(201, 168, 76, 0.15);
+    border-color: var(--gold);
+    color: var(--gold-light);
+    cursor: not-allowed;
+}
+
+.seat.selected {
+    background: var(--gradient-gold);
+    border-color: white;
+    color: #0A0A0A;
+    box-shadow: 0 0 30px rgba(201, 168, 76, 0.2);
+}
+
+/* =====================================
+   DIVIDERS - Gold Style
+===================================== */
+
+hr {
+    border: 0;
+    height: 1px;
+    background: var(--border-gold-light);
+    margin: 24px 0;
+}
+
+hr.gold {
+    height: 2px;
+    background: var(--gradient-gold);
+    width: 60px;
+    margin: 16px auto;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 992px) {
+    .hero h1 {
+        font-size: 48px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        min-height: 70vh;
+    }
+    
+    .hero h1 {
+        font-size: 36px;
+    }
+    
+    .hero p {
+        font-size: 16px;
+    }
+    
+    .navbar-brand {
+        font-size: 24px;
+    }
+    
+    .stat-card h1, .stat-card h2, .stat-card h3 {
+        font-size: 28px;
+    }
+    
+    .card-body {
+        padding: 16px;
+    }
+    
+    .chat-messages {
+        height: 300px;
+    }
+    
+    .show-card .card-img-top {
+        height: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 28px;
+    }
+    
+    .btn {
+        padding: 8px 20px;
+        font-size: 12px;
+    }
+    
+    .stat-card {
+        padding: 16px !important;
+    }
+    
+    .stat-card h1, .stat-card h2, .stat-card h3 {
+        font-size: 22px;
+    }
+}
+
+/* =====================================
+   GOLD DIVIDER LINE
+===================================== */
+
+.gold-divider {
+    width: 80px;
+    height: 3px;
+    background: var(--gradient-gold);
+    margin: 16px auto;
+    border-radius: 4px;
+}
+
+/* =====================================
+   SECTION TITLES - Cinema Style
+===================================== */
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.section-title .gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.section-subtitle {
+    color: var(--text-secondary);
+    font-size: 16px;
+    font-weight: 300;
+}
+
+/* =====================================
+   DASHBOARD WIDGETS
+===================================== */
+
+.dashboard-widget {
+    padding: 20px;
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    border: var(--border-gold-light);
+    transition: var(--transition);
+    position: relative;
+    z-index: 1;
+}
+
+.dashboard-widget:hover {
+    border-color: rgba(201, 168, 76, 0.3);
+    box-shadow: var(--shadow-gold);
+}
+
+.dashboard-widget .widget-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.dashboard-widget .widget-value {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--text-primary);
+    font-family: 'Playfair Display', serif;
+}
+
+.dashboard-widget .widget-value.gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.dashboard-widget .widget-icon {
+    font-size: 32px;
+    opacity: 0.1;
+}
+
+/* =====================================
+   CINEMA TICKET STUB EFFECT
+===================================== */
+
+.ticket-stub {
+    background: var(--gradient-card);
+    border: var(--border-gold-light);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    position: relative;
+    color: var(--text-secondary);
+}
+
+.ticket-stub::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--gradient-gold);
+    border-radius: 4px 0 0 4px;
+}
+
+.ticket-stub h3, .ticket-stub h4 {
+    color: var(--text-primary);
+}
+
+/* =====================================
+   LOADING SPINNER - Gold
+===================================== */
+
+.spinner-gold {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(201, 168, 76, 0.1);
+    border-top: 3px solid var(--gold);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* =====================================
+   TEXT COLORS - ALL VISIBLE
+===================================== */
+
+.text-gold {
+    color: var(--gold-light) !important;
+}
+
+.text-white {
+    color: #FFFFFF !important;
+}
+
+.text-secondary-light {
+    color: var(--text-secondary) !important;
+}
+
+.text-muted-light {
+    color: var(--text-muted) !important;
+}
+
+/* Small text should be visible */
+small, .small {
+    color: var(--text-muted) !important;
+}
+
+small.text-gold, .small.text-gold {
+    color: var(--gold-light) !important;
+}
+
+/* Links */
+a {
+    color: var(--gold-light);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+a:hover {
+    color: var(--gold);
+    text-decoration: underline;
+}
+
+/* List group items */
+.list-group-item {
+    background: transparent !important;
+    border-color: var(--border-gold-light) !important;
+    color: var(--text-secondary) !important;
+}
+
+.list-group-item strong {
+    color: var(--text-primary);
+}
+
+/* Alert text */
+.alert strong, .alert b {
+    color: inherit;
+}
+
+/* =====================================
+   CUSTOM WATERMARK CONTAINER
+===================================== */
+
+.watermark-container {
+    position: relative;
+}
+
+.watermark-container::before {
+    content: '🎭';
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    font-size: 120px;
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* =====================================
+   RESPONSIVE WATERMARKS
+===================================== */
+
+@media (max-width: 768px) {
+    body.dashboard-page::before {
+        background-size: 400px 300px;
+    }
+    
+    .watermark-container::before {
+        font-size: 60px;
+    }
 }

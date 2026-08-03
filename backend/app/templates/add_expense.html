@@ -1,286 +1,59 @@
-<!DOCTYPE html>
-<html>
+{% extends "base.html" %}
 
-<head>
-
-<title>
+{% block title %}
 Add Expense
-</title>
-
-
-<style>
-
-body{
-
-    font-family:Arial, sans-serif;
-    background:#f4f6f8;
-    margin:40px;
-
-}
-
-
-.container{
-
-    background:white;
-    width:450px;
-    margin:auto;
-    padding:30px;
-    border-radius:15px;
-
-}
-
-
-
-input, textarea, select{
-
-    width:100%;
-    padding:10px;
-    margin-top:5px;
-    border-radius:5px;
-    border:1px solid #ccc;
-
-}
-
-
-
-textarea{
-
-    height:100px;
-
-}
-
-
-
-button{
-
-    padding:12px 20px;
-    border:none;
-    border-radius:5px;
-    cursor:pointer;
-
-}
-
-
-
-.save{
-
-    background:green;
-    color:white;
-    width:100%;
-
-}
-
-
-
-.back{
-
-    background:#555;
-    color:white;
-    width:100%;
-
-}
-
-
-
-</style>
-
-
-</head>
-
-
-
-<body>
-
-
-
-<div class="container">
-
-
-
-<h1>
-
-Add Show Expense
-
-</h1>
-
-
-
-<hr>
-
-
-
-
-
-<form method="POST">
-
-
-
-
-
-<label>
-
-Select Show
-
-</label>
-
-
-
-<select name="show_id" required>
-
-
-{% for show in shows %}
-
-
-<option value="{{ show.id }}">
-
-{{ show.show_name }}
-
-</option>
-
-
-{% endfor %}
-
-
-
-</select>
-
-
-
-
-
-<br><br>
-
-
-
-
-
-<label>
-
-Expense Type
-
-</label>
-
-
-
-<input
-
-name="expense_type"
-
-placeholder="Example: Sound System"
-
-required>
-
-
-
-
-
-
-<br>
-
-
-
-
-
-<label>
-
-Description
-
-</label>
-
-
-
-<textarea
-
-name="description"
-
-placeholder="Expense details">
-
-</textarea>
-
-
-
-
-
-
-<br>
-
-
-
-
-
-<label>
-
-Amount (KES)
-
-</label>
-
-
-
-<input
-
-type="number"
-
-name="amount"
-
-placeholder="Enter amount"
-
-required>
-
-
-
-
-
-
-<br><br>
-
-
-
-
-<button class="save">
-
-Save Expense
-
-</button>
-
-
-
-
-
-
-</form>
-
-
-
-
-
-<br>
-
-
-
-
-<a href="/accounts">
-
-
-<button class="back">
-
-Back To Accounts
-
-</button>
-
-
-</a>
-
-
-
-
-
-
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg" style="border-radius:20px; padding:30px;">
+                <div class="text-center mb-4">
+                    <h1 style="font-family:'Playfair Display',serif; font-size:32px; color:#FFFFFF;">
+                        ➕ <span style="color:#D4AF37;">Add Show Expense</span>
+                    </h1>
+                    <div class="gold-divider"></div>
+                </div>
+
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Select Show</label>
+                        <select class="form-select" name="show_id" required>
+                            {% for show in shows %}
+                            <option value="{{ show.id }}">{{ show.show_name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Expense Type</label>
+                        <input class="form-control" name="expense_type" placeholder="Example: Sound System" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" name="description" placeholder="Expense details" rows="3"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Amount (KES)</label>
+                        <input class="form-control" type="number" name="amount" placeholder="Enter amount" required>
+                    </div>
+
+                    <div class="d-flex gap-3">
+                        <button class="btn btn-gold w-100" type="submit" style="padding:12px; font-size:16px;">
+                            💾 Save Expense
+                        </button>
+                        <a href="/accounts" class="btn btn-outline-gold w-100" style="padding:12px; font-size:16px; text-align:center;">
+                            ← Back To Accounts
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
 </div>
 
-
-
-
-</body>
-
-
-</html>
+{% endblock %}

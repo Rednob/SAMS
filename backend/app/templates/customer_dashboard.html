@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}
+Customer Dashboard - SAMS
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4 dashboard-customer">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 style="font-family:'Playfair Display',serif; font-size:32px; color:#FFFFFF;">
+                🎭 Welcome, <span style="color:#D4AF37;">{{ name }}</span>!
+            </h1>
+            <p style="color:#D4C8A8;">Browse shows and book tickets with our AI assistants</p>
+        </div>
+        <div>
+            <a href="{{ url_for('main.customer_tickets') }}" class="btn btn-gold">
+                🎟️ My Tickets ({{ my_tickets|length }})
+            </a>
+        </div>
+    </div>
+
+    <hr>
+
+    <!-- Quick Stats -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="icon">🎟️</div>
+                <h1>{{ my_tickets|length }}</h1>
+                <div class="label">My Tickets</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="icon">💰</div>
+                <h1 style="color:#D4AF37 !important;">KES {{ "{:,.2f}".format(total_spent|float) }}</h1>
+                <div class="label">Total Spent</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="icon">📅</div>
+                <h1 style="color:#4CAF50 !important;">{{ upcoming_shows }}</h1>
+                <div class="label">Upcoming Shows</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="icon">🤖</div>
+                <h1 style="color:#D4AF37 !important;">AI</h1>
+                <div class="label">Assistant Ready</div>
+            </div>
+        </div>
+    </div>
+
+    <h2 style="font-family:'Playfair Display',serif; font-size:28px; color:#FFFFFF;">
+        🎭 <span style="color:#D4AF37;">Upcoming Shows</span>
+    </h2>
+
+    {% if shows %}
+    <div class="row g-4 mt-2">
+        {% for show in shows %}
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100">
+                {% if show.image %}
+                <img src="{{ url_for('static', filename='images/' + show.image) }}" class="card-img-top" style="height:200px;object-fit:cover;">
+                {% else %}
+                <div class="card-img-top d-flex align-items-center justify-content-center" style="height:200px; background:rgba(26,26,26,0.5);">
+                    <span style="font-size:48px;">🎭</span>
+                </div>
+                {% endif %}
+                
+                <div class="card-body">
+                    <h4 style="color:#D4AF37;">{{ show.show_name }}</h4>
+                    <p style="color:#D4C8A8;">{{ show.description[:100] }}...</p>
+                    
+                    <hr>
+                    
+                    <div class="row mb-2">
+                        <div class="col-6">
+                            <small style="color:#D4C8A8;">📅 Date</small>
+                            <br>
+                            <strong style="color:#FFFFFF;">{{ show.show_date }}</strong>
+                        </div>
+                        <div class="col-6">
+                            <small style="color:#D4C8A8;">⏰ Time</small>
+                            <br>
+                            <strong style="color:#FFFFFF;">{{ show.show_time.strftime('%I:%M %p') }}</strong>
+                        </div>
+                    </div>
+                    
+                    <div class="row text-center mb-3">
+                        <div class="col-6">
+                            <div class="border rounded p-2" style="border-color:rgba(201,168,76,0.2) !important;">
+                                <small style="color:#D4C8A8;">🏛️ Balcony</small>
+                                <br>
+                                <strong style="color:#D4AF37;">KES {{ show.balcony_price }}</strong>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="border rounded p-2" style="border-color:rgba(201,168,76,0.2) !important;">
+                                <small style="color:#D4C8A8;">💺 Ordinary</small>
+                                <br>
+                                <strong style="color:#D4AF37;">KES {{ show.ordinary_price }}</strong>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    {% set team_count = show.sales_team|selectattr('is_active')|list|length %}
+                    <div class="alert text-center py-1" style="background:rgba(201,168,76,0.05); border:1px solid rgba(201,168,76,0.1);">
+                        <small style="color:#D4C8A8;">👥 {{ team_count }} AI Agents Ready to Help</small>
+                    </div>
+                </div>
+                
+                <div class="card-footer bg-transparent border-0">
+                    <a href="{{ url_for('main.customer_book_show', show_id=show.id) }}" class="btn btn-gold w-100">
+                        🤖 Book with AI Assistant
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert text-center py-5" style="background:rgba(201,168,76,0.05); border:1px solid rgba(201,168,76,0.1);">
+        <h4 style="color:#D4AF37;">No Upcoming Shows</h4>
+        <p style="color:#D4C8A8;">Check back soon for exciting new events!</p>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

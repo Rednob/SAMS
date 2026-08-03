@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block title %}
+Ticket Details - {{ ticket.ticket_number }}
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg" style="border-radius:20px; overflow:hidden;">
+                
+                <!-- ===== HEADER ===== -->
+                <div class="card-header text-center" style="{% if ticket.status == 'Booked' %}background:linear-gradient(135deg, #1a472a, #2d5a3d);{% else %}background:linear-gradient(135deg, #8B0000, #CC0000);{% endif %} padding:24px;">
+                    <h2 class="mb-0" style="color:#FFFFFF; font-family:'Playfair Display',serif;">🎭 SAMS Official Ticket</h2>
+                    <p style="color:#D4C8A8; margin:0;">Students Auditorium Management System</p>
+                </div>
+                
+                <!-- ===== BODY ===== -->
+                <div class="card-body p-4" style="background:linear-gradient(135deg, #1A1A1A 0%, #222222 100%);">
+                    
+                    <h3 class="text-center" style="color:#D4AF37; font-family:'Playfair Display',serif;">EVENT TICKET</h3>
+                    <div class="gold-divider"></div>
+                    
+                    <!-- ===== STATUS ===== -->
+                    {% if ticket.status == "Booked" %}
+                    <div class="alert text-center" style="background:rgba(76,175,80,0.15); border:1px solid rgba(76,175,80,0.3); border-radius:12px;">
+                        <h4 style="color:#4CAF50;">✅ Booking Confirmed</h4>
+                        <p style="color:#D4C8A8; margin:0;">Your seat has been successfully reserved.</p>
+                    </div>
+                    {% else %}
+                    <div class="alert text-center" style="background:rgba(204,0,0,0.15); border:1px solid rgba(204,0,0,0.3); border-radius:12px;">
+                        <h4 style="color:#FF4444;">❌ Ticket Cancelled</h4>
+                        <p style="color:#D4C8A8; margin:0;">This ticket is no longer valid.</p>
+                    </div>
+                    {% endif %}
+                    
+                    <!-- ===== TICKET NUMBER ===== -->
+                    <div class="text-center mb-4">
+                        <h5 style="color:#D4C8A8;">Ticket Number</h5>
+                        <h2 style="color:#D4AF37; font-family:'Playfair Display',serif; font-size:28px;">{{ ticket.ticket_number }}</h2>
+                    </div>
+                    
+                    <hr>
+                    
+                    <!-- ===== QR CODE ===== -->
+                    <div class="text-center mb-4">
+                        <h5 style="color:#D4C8A8;">🎫 Scan to Verify</h5>
+                        {% if ticket.qr_code %}
+                        <img src="{{ ticket.qr_code }}" alt="QR Code" style="width:180px; height:180px; border:2px solid rgba(201,168,76,0.2); border-radius:12px; padding:8px; background:#FFFFFF;">
+                        <p><small style="color:#D4C8A8;">Scan this QR code at the entrance for verification</small></p>
+                        {% else %}
+                        <div class="alert" style="background:rgba(201,168,76,0.05); border:1px solid rgba(201,168,76,0.1); border-radius:12px;">
+                            <p style="color:#D4C8A8;">QR Code not available</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    <hr>
+                    
+                    <!-- ===== CUSTOMER DETAILS ===== -->
+                    <h4 style="color:#D4AF37;">👤 Customer Information</h4>
+                    <div class="card p-3" style="background:rgba(26,26,26,0.5); border:1px solid rgba(201,168,76,0.1); border-radius:12px;">
+                        <p style="color:#D4C8A8;"><strong style="color:#FFFFFF;">Name:</strong> {{ ticket.customer_name }}</p>
+                        <p style="color:#D4C8A8;"><strong style="color:#FFFFFF;">Email:</strong> {{ ticket.customer_email or "N/A" }}</p>
+                        <p style="color:#D4C8A8;"><strong style="color:#FFFFFF;">Phone:</strong> {{ ticket.customer_phone or "N/A" }}</p>
+                        <p style="color:#D4C8A8;">
+                            <strong style="color:#FFFFFF;">Status:</strong>
+                            {% if ticket.status == "Booked" %}
+                            <span class="badge" style="background:rgba(76,175,80,0.2); color:#4CAF50; padding:4px 14px; border-radius:20px;">BOOKED</span>
+                            {% else %}
+                            <span class="badge" style="background:rgba(204,0,0,0.2); color:#FF4444; padding:4px 14px; border-radius:20px;">CANCELLED</span>
+                            {% endif %}
+                        </p>
+                        <p style="color:#D4C8A8;"><strong style="color:#FFFFFF;">Booking Type:</strong> {{ ticket.booking_type or "N/A" }}</p>
+                    </div>
+                    
+                    <hr>
+                    
+                    <!-- ===== SHOW DETAILS ===== -->
+                    <h4 style="color:#D4AF37;">🎬 Event Details</h4>
+                    <div class="card p-3" style="background:rgba(26,26,26,0.5); border:1px solid rgba(201,168,76,0.1); border-radius:12px;">
+                        <p style="color:#D4C8A8;"><strong style="color:#FFFFFF;">Show:</strong> {{ show.show_name }}</p>
+                        <p style="color:#D4C8A8;"><strong style="color:#FFFFFF;">Date:</strong> {{ show.show_date }}</p>
+                        <p style="color:#D4C8A8;"><strong style="color:#FFFFFF;">Time:</strong> {{ show.show_time.strftime('%I:%M %p') }}</p>
+                    </div>
+                    
+                    <hr>
+                    
+                    <!-- ===== SEAT DETAILS ===== -->
+                    <h4 style="color:#D4AF37;">💺 Seat Information</h4>
+                    <div class="card p-3" style="background:rgba(26,26,26,0.5); border:1px solid rgba(201,168,76,0.1); border-radius:12px;">
+                        <p style="color:#D4C8A8;"><strong style="color:#FFFFFF;">Seat Number:</strong> <span style="color:#D4AF37;">{{ seat.seat_number }}</span></p>
+                        <p style="color:#D4C8A8;">
+                            <strong style="color:#FFFFFF;">Category:</strong>
+                            {% if seat.seat_type == "Balcony" %}
+                            <span style="color:#D4AF37;">🏛 Balcony</span>
+                            {% else %}
+                            <span style="color:#D4C8A8;">💺 Ordinary</span>
+                            {% endif %}
+                        </p>
+                    </div>
+                    
+                    <hr>
+                    
+                    <!-- ===== PAYMENT ===== -->
+                    <h4 style="color:#D4AF37;">💰 Payment Details</h4>
+                    <h2 class="text-center" style="color:#D4AF37; font-family:'Playfair Display',serif; font-size:32px;">KES {{ ticket.ticket_price }}</h2>
+                    
+                    {% if ticket.status == "Cancelled" %}
+                    <hr>
+                    <div class="alert" style="background:rgba(204,0,0,0.1); border:1px solid rgba(204,0,0,0.2); border-radius:12px;">
+                        <h5 style="color:#FF4444;">Refund Information</h5>
+                        <p style="color:#D4C8A8;"><strong style="color:#FFFFFF;">Refund Amount:</strong> KES {{ ticket.refund_amount }}</p>
+                        <p style="color:#D4C8A8;"><strong style="color:#FFFFFF;">Cancelled On:</strong> {{ ticket.cancelled_date.strftime('%d %B %Y %H:%M') if ticket.cancelled_date else 'N/A' }}</p>
+                    </div>
+                    {% else %}
+                    <p class="text-center" style="color:#D4C8A8;">
+                        <strong style="color:#FFFFFF;">Booking Date:</strong>
+                        {{ ticket.booking_date.strftime('%d %B %Y %H:%M') }}
+                    </p>
+                    {% endif %}
+                    
+                    <hr>
+                    
+                    <!-- ===== ACTIONS ===== -->
+                    <div class="d-flex gap-2 flex-wrap">
+                        <button onclick="window.print()" class="btn btn-gold flex-grow-1" style="padding:12px;">
+                            🖨 Print Ticket
+                        </button>
+                        <a href="{{ url_for('main.customer_tickets') }}" class="btn btn-outline-gold flex-grow-1" style="padding:12px; text-align:center;">
+                            ← Back to Tickets
+                        </a>
+                    </div>
+                    
+                    {% if ticket.status == 'Booked' %}
+                    <div class="mt-3">
+                        <form action="{{ url_for('main.customer_cancel_ticket', ticket_id=ticket.id) }}" method="POST">
+                            <button type="submit" class="btn btn-danger w-100" style="padding:12px;" onclick="return confirm('Cancel this ticket? Refund rules will apply.')">
+                                ❌ Cancel Ticket
+                            </button>
+                        </form>
+                    </div>
+                    {% endif %}
+                    
+                </div>
+                
+                <!-- ===== FOOTER ===== -->
+                <div class="card-footer text-center" style="background:rgba(10,10,10,0.8); border-top:1px solid rgba(201,168,76,0.1); padding:16px;">
+                    <p style="color:#D4C8A8; margin:0;">
+                        Thank you for choosing SAMS 🎭
+                        <br>
+                        <small style="color:#888888;">Please keep this ticket for entry.</small>
+                    </p>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+@media print {
+    .btn, .navbar, footer {
+        display: none !important;
+    }
+    .card {
+        box-shadow: none !important;
+        border: 1px solid #333 !important;
+        border-radius: 12px !important;
+    }
+    .card-header {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+}
+</style>
+
+{% endblock %}

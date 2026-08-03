@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}
+My Tickets - SAMS
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4 dashboard-customer">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 style="font-family:'Playfair Display',serif; font-size:32px; color:#FFFFFF;">
+                🎟️ <span style="color:#D4AF37;">My Tickets</span>
+            </h1>
+            <p style="color:#D4C8A8;">View all your booked tickets</p>
+        </div>
+        <div>
+            <a href="{{ url_for('main.customer_dashboard') }}" class="btn btn-outline-gold">
+                ← Back to Dashboard
+            </a>
+        </div>
+    </div>
+
+    <hr>
+
+    {% if tickets %}
+    <div class="row g-4">
+        {% for ticket in tickets %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+                <div class="card-header" style="{% if ticket.status == 'Booked' %}background:rgba(76,175,80,0.15) !important; border-bottom-color:rgba(76,175,80,0.3) !important;{% else %}background:rgba(204,0,0,0.15) !important; border-bottom-color:rgba(204,0,0,0.3) !important;{% endif %}">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0" style="color:#D4AF37;">{{ ticket.ticket_number }}</h5>
+                        <span class="badge {% if ticket.status == 'Booked' %}bg-success{% else %}bg-danger{% endif %}">
+                            {{ ticket.status }}
+                        </span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h4 style="color:#D4AF37;">🎭 {{ ticket.show.show_name }}</h4>
+                    <p style="color:#D4C8A8;">{{ ticket.show.description[:100] }}...</p>
+                    
+                    <hr>
+                    
+                    <div class="row">
+                        <div class="col-6">
+                            <small style="color:#D4C8A8;">📅 Date</small>
+                            <br>
+                            <strong style="color:#FFFFFF;">{{ ticket.show.show_date }}</strong>
+                        </div>
+                        <div class="col-6">
+                            <small style="color:#D4C8A8;">⏰ Time</small>
+                            <br>
+                            <strong style="color:#FFFFFF;">{{ ticket.show.show_time.strftime('%I:%M %p') }}</strong>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-2">
+                        <div class="col-6">
+                            <small style="color:#D4C8A8;">💺 Seat</small>
+                            <br>
+                            <strong style="color:#D4AF37;">{{ ticket.seat.seat_number }}</strong>
+                        </div>
+                        <div class="col-6">
+                            <small style="color:#D4C8A8;">🏛️ Type</small>
+                            <br>
+                            <strong style="color:#D4AF37;">{{ ticket.seat.seat_type }}</strong>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <small style="color:#D4C8A8;">Price</small>
+                            <br>
+                            <strong style="color:#D4AF37;">KES {{ ticket.ticket_price }}</strong>
+                        </div>
+                        <div>
+                            <small style="color:#D4C8A8;">Booked</small>
+                            <br>
+                            <strong style="color:#FFFFFF;">{{ ticket.booking_date.strftime('%d %b %Y') }}</strong>
+                        </div>
+                    </div>
+                    
+                    {% if ticket.refund_amount > 0 %}
+                    <div class="alert text-center mt-2 py-1" style="background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.2);">
+                        <small style="color:#D4AF37;">Refund: KES {{ ticket.refund_amount }}</small>
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="card-footer bg-transparent border-0">
+                    <div class="d-flex gap-2">
+                        <a href="{{ url_for('main.customer_ticket', ticket_id=ticket.id) }}" class="btn btn-gold w-50" style="font-size:13px;">
+                            View Details
+                        </a>
+                        {% if ticket.status == 'Booked' %}
+                        <form action="{{ url_for('main.customer_cancel_ticket', ticket_id=ticket.id) }}" method="POST" style="display:inline;width:50%;">
+                            <button type="submit" class="btn btn-danger w-100" style="font-size:13px;" onclick="return confirm('Cancel this ticket? Refund rules will apply.')">
+                                Cancel
+                            </button>
+                        </form>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert text-center py-5" style="background:rgba(201,168,76,0.05); border:1px solid rgba(201,168,76,0.1);">
+        <h4 style="color:#D4AF37;">No Tickets Found</h4>
+        <p style="color:#D4C8A8;">You haven't booked any tickets yet.</p>
+        <a href="{{ url_for('main.customer_dashboard') }}" class="btn btn-gold">
+            Browse Shows
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

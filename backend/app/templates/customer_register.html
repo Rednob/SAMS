@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}
+Customer Registration - SAMS
+{% endblock %}
+
+{% block content %}
+
+<div class="container" style="min-height:70vh; display:flex; align-items:center;">
+    <div class="row justify-content-center w-100">
+        <div class="col-md-6">
+            <div class="card shadow-lg" style="border-radius:20px; padding:40px;">
+                <div class="text-center mb-4">
+                    <h1 style="font-family:'Playfair Display',serif; font-size:32px; color:#FFFFFF;">🎭 Customer <span style="color:#D4AF37;">Registration</span></h1>
+                    <p style="color:#D4C8A8;">Create your account to book tickets online</p>
+                    <div class="gold-divider"></div>
+                </div>
+
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Full Name</label>
+                        <input class="form-control" name="full_name" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Email Address</label>
+                        <input class="form-control" name="email" type="email" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Phone Number</label>
+                        <input class="form-control" name="phone" type="tel" placeholder="Enter your phone number" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <input class="form-control" name="password" type="password" placeholder="Create a strong password" required>
+                        <small style="color:#D4C8A8;">Minimum 6 characters</small>
+                    </div>
+
+                    <button class="btn btn-gold w-100" type="submit" style="padding:12px; font-size:16px;">
+                        Create Customer Account
+                    </button>
+                </form>
+
+                <hr>
+
+                <p class="text-center" style="color:#D4C8A8;">
+                    Already have an account? <a href="/login" style="color:#D4AF37;">Login</a>
+                </p>
+                <p class="text-center" style="color:#D4C8A8;">
+                    Are you a staff member? <a href="/register" style="color:#D4AF37;">Staff Registration</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
